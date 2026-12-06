@@ -26,7 +26,7 @@
             .directory_overlayed = "client/StandaloneWindows64/oversea",
             .base_revision_original = "output_21038323_0046feaab4",
             .base_revision_overlayed = "output_20542020_ad7e38a145",
-            .last_revision_original = "output_21067791_7f23522d7c",
+            .last_revision_original = "output_21079778_5231708784",
             .last_revision_overlayed = "output_21075048_00ca3a58cf",
             .audio_version_size = 110279,
             .audio_version_md5 = "6833618617740022306",
