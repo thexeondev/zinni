@@ -9,7 +9,7 @@ const hasUniqueRepresentation = std.meta.hasUniqueRepresentation;
 pub fn main(init: process.Init) !void {
     const args = try init.minimal.args.toSlice(init.arena.allocator());
     if (args.len != 3) {
-        process.fatal("usage: cecilia-convert-levelworld [input-dir] [output-dir]", .{});
+        process.fatal("usage: zigie-convert-levelworld [input-dir] [output-dir]", .{});
     }
 
     const io = init.io;

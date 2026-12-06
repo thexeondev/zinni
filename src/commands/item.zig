@@ -1,10 +1,10 @@
 const std = @import("std");
 
-const cecilia = @import("../cecilia.zig");
-const Player = cecilia.Player;
-const Session = cecilia.Session;
-const protobuf = cecilia.protobuf;
-const templates = cecilia.templates;
+const zigie = @import("../zigie.zig");
+const Player = zigie.Player;
+const Session = zigie.Session;
+const protobuf = zigie.protobuf;
+const templates = zigie.templates;
 
 pub fn GetWeaponDataCsReq(session: Session(.GetWeaponDataCsReq)) !void {
     var weapon_buffer: [Player.Storage.Weapon.count_max]protobuf.gen.WeaponInfo = undefined;

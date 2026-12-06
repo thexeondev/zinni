@@ -1,4 +1,4 @@
-//! Generated with cecilia-compile-proto. 2026, ReversedRooms. All bytes reversed.
+//! Generated with zigie-compile-proto. 2026, ReversedRooms. All bytes reversed.
 
 pub const ProtobufOptions = struct {
     Encoding: type,
@@ -116,28 +116,6 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
                 pub const @"black_mask": Encoding = .normal;
             };
         };
-        pub const DummyScRsp = struct {
-            pub const message_name = "DummyScRsp";
-            pub const cmd_id: u16 = 2132;
-            @"retcode": i32 = 0,
-            pub const xor_by_field = struct {
-                pub const @"retcode": u31 = 15728;
-            };
-            pub const oneof_by_field = struct {
-            };
-            pub const FieldNumber = enum(u29) {
-                @"retcode" = 12,
-                _,
-            };
-            pub const Decoded = struct {
-                pub const Parent = DummyScRsp;
-                pub const init: @This() = .{};
-                @"retcode": i32 = 0,
-            };
-            pub const encoding_by_field = struct {
-                pub const @"retcode": Encoding = .normal;
-            };
-        };
         pub const PacketHead = struct {
             pub const message_name = "PacketHead";
             @"packet_id": u32 = 0,
@@ -160,6 +138,28 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
             pub const encoding_by_field = struct {
                 pub const @"packet_id": Encoding = .normal;
                 pub const @"ack_packet_id": Encoding = .normal;
+            };
+        };
+        pub const DummyScRsp = struct {
+            pub const message_name = "DummyScRsp";
+            pub const cmd_id: u16 = 2132;
+            @"retcode": i32 = 0,
+            pub const xor_by_field = struct {
+                pub const @"retcode": u31 = 15728;
+            };
+            pub const oneof_by_field = struct {
+            };
+            pub const FieldNumber = enum(u29) {
+                @"retcode" = 12,
+                _,
+            };
+            pub const Decoded = struct {
+                pub const Parent = DummyScRsp;
+                pub const init: @This() = .{};
+                @"retcode": i32 = 0,
+            };
+            pub const encoding_by_field = struct {
+                pub const @"retcode": Encoding = .normal;
             };
         };
         pub const ONIJPPGMIHE = struct {

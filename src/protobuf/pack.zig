@@ -1,14 +1,14 @@
 const std = @import("std");
 const ArrayList = std.ArrayList;
 
-const cecilia = @import("../cecilia.zig");
-const Player = cecilia.Player;
-const battle = cecilia.battle;
-const protobuf = cecilia.protobuf;
-const gen = cecilia.protobuf.gen;
-const templates = cecilia.templates;
-const multi_array = cecilia.multi_array;
-const Configuration = cecilia.Configuration;
+const zigie = @import("../zigie.zig");
+const Player = zigie.Player;
+const battle = zigie.battle;
+const protobuf = zigie.protobuf;
+const gen = zigie.protobuf.gen;
+const templates = zigie.templates;
+const multi_array = zigie.multi_array;
+const Configuration = zigie.Configuration;
 
 const Skill = enum(u8) {
     common_attack = 0,

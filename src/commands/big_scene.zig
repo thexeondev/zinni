@@ -1,13 +1,13 @@
 const std = @import("std");
 const ArrayList = std.ArrayList;
 
-const cecilia = @import("../cecilia.zig");
-const assets = cecilia.assets;
-const Player = cecilia.Player;
-const Session = cecilia.Session;
-const battle = cecilia.battle;
-const protobuf = cecilia.protobuf;
-const gen = cecilia.protobuf.gen;
+const zigie = @import("../zigie.zig");
+const assets = zigie.assets;
+const Player = zigie.Player;
+const Session = zigie.Session;
+const battle = zigie.battle;
+const protobuf = zigie.protobuf;
+const gen = zigie.protobuf.gen;
 
 pub fn GetBigSceneDataCsReq(session: Session(.GetBigSceneDataCsReq)) !void {
     var scene_avatar_buffer: [Player.Storage.Avatar.count_max]gen.BigSceneAvatarInfo = undefined;

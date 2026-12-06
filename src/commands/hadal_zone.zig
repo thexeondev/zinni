@@ -1,10 +1,10 @@
 const std = @import("std");
 
-const cecilia = @import("../cecilia.zig");
-const Player = cecilia.Player;
-const Session = cecilia.Session;
-const protobuf = cecilia.protobuf;
-const Configuration = cecilia.Configuration;
+const zigie = @import("../zigie.zig");
+const Player = zigie.Player;
+const Session = zigie.Session;
+const protobuf = zigie.protobuf;
+const Configuration = zigie.Configuration;
 
 pub fn GetHadalZoneDataCsReq(session: Session(.GetHadalZoneDataCsReq)) !void {
     var hadal_entrance_list: protobuf.pack.HadalEntranceList = .empty;

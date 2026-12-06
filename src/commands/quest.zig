@@ -1,12 +1,12 @@
 const std = @import("std");
 
-const cecilia = @import("../cecilia.zig");
-const Player = cecilia.Player;
-const battle = cecilia.battle;
-const Session = cecilia.Session;
-const protobuf = cecilia.protobuf;
-const templates = cecilia.templates;
-const StaticIntMap = cecilia.StaticIntMap;
+const zigie = @import("../zigie.zig");
+const Player = zigie.Player;
+const battle = zigie.battle;
+const Session = zigie.Session;
+const protobuf = zigie.protobuf;
+const templates = zigie.templates;
+const StaticIntMap = zigie.StaticIntMap;
 
 pub fn GetQuestDataCsReq(session: Session(.GetQuestDataCsReq)) !void {
     const request = try session.decodeBody();
@@ -320,7 +320,7 @@ fn buildAvatarUnitList(
 }
 
 fn notifyEnterHadalScene(
-    session: *cecilia.session.TypeErased,
+    session: *zigie.session.TypeErased,
     avatar_unit_list: []const protobuf.gen.AvatarUnitInfo,
     options: *const Player.Temporaries.Battle.Hadal.Options,
 ) !void {

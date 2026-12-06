@@ -39,13 +39,13 @@ pub fn build(b: *Build) !void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
 
-    const module = b.addModule("cecilia", .{
-        .root_source_file = b.path("src/cecilia.zig"),
+    const module = b.addModule("zigie", .{
+        .root_source_file = b.path("src/zigie.zig"),
         .target = target,
         .optimize = optimize,
     });
     try convertTemplates(b, module);
-    importFile(b, module, "defaults/cecilia.zon");
+    importFile(b, module, "defaults/zigie.zon");
     importFile(b, module, textmap_converted_path);
     importFile(b, module, levelworld_bin_path ++ "/ConfigFloor.bin");
     importFile(b, module, levelworld_bin_path ++ "/ConfigGroup.bin");
@@ -55,12 +55,12 @@ pub fn build(b: *Build) !void {
     test_step.dependOn(&b.addRunArtifact(module_tests).step);
 
     const exe = b.addExecutable(.{
-        .name = "cecilia",
+        .name = "zigie",
         .root_module = b.createModule(.{
             .root_source_file = b.path("src/main.zig"),
             .target = target,
             .optimize = optimize,
-            .imports = &.{.{ .name = "cecilia", .module = module }},
+            .imports = &.{.{ .name = "zigie", .module = module }},
         }),
     });
     importFile(b, exe.root_module, "assets/encryption/client_secret_key.txt");
@@ -102,7 +102,7 @@ fn maybeCompileProto(b: *Build) !?*Build.Step {
     b.dependOnDirectoryContents(b.path("proto"));
 
     const compiler = b.addExecutable(.{
-        .name = "cecilia-compile-proto",
+        .name = "zigie-compile-proto",
         .root_module = b.createModule(.{
             .root_source_file = b.path("build/compile-proto.zig"),
             .target = b.graph.host,
@@ -136,7 +136,7 @@ fn maybeConvertTextMap(b: *Build) ?*Build.Step {
     b.root.access(b.graph.io, textmap_raw_path, .{ .read = true }) catch return null;
 
     const converter = b.addExecutable(.{
-        .name = "cecilia-convert-textmap",
+        .name = "zigie-convert-textmap",
         .root_module = b.createModule(.{
             .root_source_file = b.path("build/convert-textmap.zig"),
             .target = b.graph.host,
@@ -160,7 +160,7 @@ fn maybeConvertLevelWorld(b: *Build) !?*Build.Step {
     try b.root.createDirPath(b.graph.io, levelworld_bin_path);
 
     const converter = b.addExecutable(.{
-        .name = "cecilia-convert-levelworld",
+        .name = "zigie-convert-levelworld",
         .root_module = b.createModule(.{
             .root_source_file = b.path("build/convert-levelworld.zig"),
             .target = b.graph.host,
@@ -178,11 +178,11 @@ fn maybeConvertLevelWorld(b: *Build) !?*Build.Step {
     return &convert.step;
 }
 
-fn convertTemplates(b: *Build, cecilia_module: *Build.Module) !void {
+fn convertTemplates(b: *Build, zigie_module: *Build.Module) !void {
     b.dependOnDirectoryContents(b.path(template_dir_path));
 
     const converter = b.addExecutable(.{
-        .name = "cecilia-convert-templatetb",
+        .name = "zigie-convert-templatetb",
         .root_module = b.createModule(.{
             .root_source_file = b.path("build/convert-templatetb.zig"),
             .target = b.graph.host,
@@ -203,7 +203,7 @@ fn convertTemplates(b: *Build, cecilia_module: *Build.Module) !void {
 
         const converted_file_name = Io.Dir.path.stem(entry.name);
         const converted_file_path = converted_dir_path.path(b, converted_file_name);
-        cecilia_module.addAnonymousImport(converted_file_name, .{
+        zigie_module.addAnonymousImport(converted_file_name, .{
             .root_source_file = converted_file_path,
         });
 

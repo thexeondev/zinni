@@ -2,10 +2,10 @@ const std = @import("std");
 const Io = std.Io;
 const assert = std.debug.assert;
 
-const cecilia = @import("cecilia.zig");
-const Command = cecilia.Command;
-const protobuf = cecilia.protobuf;
-const Player = cecilia.Player;
+const zigie = @import("zigie.zig");
+const Command = zigie.Command;
+const protobuf = zigie.protobuf;
+const Player = zigie.Player;
 
 pub const Error = protobuf.DecodeError || Command.EncodeError;
 
@@ -21,7 +21,7 @@ pub fn Typed(comptime message_name_literal: @EnumLiteral()) type {
         player: *Player,
         time: *const Time,
         command: *const Command,
-        conf: *const cecilia.Configuration,
+        conf: *const zigie.Configuration,
 
         comptime {
             assert(@sizeOf(TypedSession) == @sizeOf(TypeErased));
@@ -86,7 +86,7 @@ pub const TypeErased = extern struct {
     player: *Player,
     time: *const Time,
     command: *const Command,
-    conf: *const cecilia.Configuration,
+    conf: *const zigie.Configuration,
 
     comptime {
         assert(std.meta.hasUniqueRepresentation(@This()));

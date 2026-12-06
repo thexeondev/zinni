@@ -1,6 +1,6 @@
 .{
-    .name = .cecilia,
-    .fingerprint = 0x28f0119f649f1337,
+    .name = .zigie,
+    .fingerprint = 0xf7112f667a411337,
     .version = "0.1.0",
     .minimum_zig_version = "0.17.1",
     .paths = .{
