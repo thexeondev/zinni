@@ -10,6 +10,8 @@ const templates = zigie.templates;
 const multi_array = zigie.multi_array;
 const Configuration = zigie.Configuration;
 
+pub const main_city_object = @import("pack/main_city_object.zig");
+
 const Skill = enum(u8) {
     common_attack = 0,
     special_attack = 1,
@@ -137,26 +139,17 @@ pub const HallOptions = struct {
     main_city: *const Player.Storage.MainCity,
     role: *const Player.Storage.Role,
     time: Player.Time,
+    buffer: *main_city_object.Buffer,
 };
 
-pub const HallBuffer = struct {
-    npcs: multi_array.Bounded(struct {
-        npc_info: if (protobuf.features.hall_npcs) gen.NpcInfo else void,
-        interact_info: if (protobuf.features.hall_npcs) protobuf.KeyValue(u32, gen.InteractInfo) else void,
-        interact_target: if (protobuf.features.hall_npcs) gen.InteractTarget else void,
-    }, npc_count_max),
-
-    const npc_count_max = templates.MainCityDefaultObject.table.count;
-};
-
-pub fn sceneDataForHall(options: HallOptions, buffer: *HallBuffer) gen.SceneData {
+pub fn sceneDataForHall(options: HallOptions) gen.SceneData {
     return .{
         .scene_type = 1, // hall
-        .hall_scene_data = hall(gen.HallSceneData, options, buffer),
+        .hall_scene_data = hall(gen.HallSceneData, options),
     };
 }
 
-pub fn hall(comptime Root: type, options: HallOptions, buffer: *HallBuffer) Root {
+pub fn hall(comptime Root: type, options: HallOptions) Root {
     const main_city_section_id = @backingInt(options.main_city.section);
 
     var root: Root = .{
@@ -171,53 +164,10 @@ pub fn hall(comptime Root: type, options: HallOptions, buffer: *HallBuffer) Root
     }
 
     if (protobuf.features.hall_npcs) {
-        for (templates.MainCityDefaultObject.table.items(.tag)) |object_tag| {
-            const object_template_index = templates.MainCityObject.table.getIndexByKey(object_tag) orelse
-                continue;
-
-            const transform_name = templates.MainCityObject.table.getString(
-                templates.MainCityObject.table.items(.create_position)[object_template_index],
-            );
-
-            const transform_index = templates.NpcTransform.getIndexByName(transform_name) orelse
-                continue;
-
-            const object_section_id = templates.NpcTransform.table.items(.section_id)[transform_index];
-            if (object_section_id != main_city_section_id) continue;
-
-            const data = buffer.npcs.addOneAssumeCapacity();
-
-            const default_interact_ids =
-                templates.MainCityObject.table.items(.default_interact_ids)[object_template_index];
-
-            var interacts: ArrayList(protobuf.KeyValue(u32, gen.InteractInfo)) =
-                .initBuffer(data.interact_info[0..1]);
-
-            if (default_interact_ids[0].unwrap()) |interact_id| {
-                data.interact_target.* = @fromBackingInt(2); // NPC
-
-                interacts.appendAssumeCapacity(.{
-                    .key = interact_id,
-                    .value = .{
-                        .tag_id = @intCast(object_tag),
-                        .interact_target_list = data.interact_target[0..1],
-                        .scale_x = 1,
-                        .scale_y = 1,
-                        .scale_z = 1,
-                        .scale_w = 1,
-                        .scale_r = 1,
-                    },
-                });
-            }
-
-            data.npc_info.* = .{
-                .npc_id = object_tag,
-                .is_active = true,
-                .interacts_info = interacts.items,
-            };
-        }
-
-        root.npc_list = buffer.npcs.items(.npc_info);
+        root.npc_list = main_city_object.pack(.{
+            .section_id = main_city_section_id,
+            .buffer = options.buffer,
+        });
     }
 
     return root;
