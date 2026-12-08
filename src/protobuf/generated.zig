@@ -3268,25 +3268,25 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
                 pub const @"DLEEPHIHCMP": Encoding = .normal;
             };
         };
-        pub const EANGDLDELDO = struct {
-            pub const message_name = "EANGDLDELDO";
-            @"FMPGNBMDONI": u32 = 0,
+        pub const DoubleEliteDungeonInfo = struct {
+            pub const message_name = "DoubleEliteDungeonInfo";
+            @"difficulty": u32 = 0,
             pub const xor_by_field = struct {
-                pub const @"FMPGNBMDONI": u31 = 2607;
+                pub const @"difficulty": u31 = 2607;
             };
             pub const oneof_by_field = struct {
             };
             pub const FieldNumber = enum(u29) {
-                @"FMPGNBMDONI" = 11,
+                @"difficulty" = 11,
                 _,
             };
             pub const Decoded = struct {
-                pub const Parent = EANGDLDELDO;
+                pub const Parent = DoubleEliteDungeonInfo;
                 pub const init: @This() = .{};
-                @"FMPGNBMDONI": u32 = 0,
+                @"difficulty": u32 = 0,
             };
             pub const encoding_by_field = struct {
-                pub const @"FMPGNBMDONI": Encoding = .normal;
+                pub const @"difficulty": Encoding = .normal;
             };
         };
         pub const MLIFAFNNAJC = struct {
@@ -4873,12 +4873,12 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
                 pub const @"OIIKFPGEBLC": Encoding = .normal;
             };
         };
-        pub const HEMHDCIOHBK = struct {
-            pub const message_name = "HEMHDCIOHBK";
+        pub const DoubleEliteProgress = struct {
+            pub const message_name = "DoubleEliteProgress";
             @"DAJPPKIBMLB": u32 = 0,
             @"quest_id": u32 = 0,
             @"EOHIFCOEFDM": u32 = 0,
-            @"MDLICMPAFBO": bool = false,
+            @"is_init": bool = false,
             pub const xor_by_field = struct {
                 pub const @"DAJPPKIBMLB": u31 = 15992;
                 pub const @"quest_id": u31 = 10812;
@@ -4890,22 +4890,22 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
                 @"DAJPPKIBMLB" = 1,
                 @"quest_id" = 2,
                 @"EOHIFCOEFDM" = 10,
-                @"MDLICMPAFBO" = 11,
+                @"is_init" = 11,
                 _,
             };
             pub const Decoded = struct {
-                pub const Parent = HEMHDCIOHBK;
+                pub const Parent = DoubleEliteProgress;
                 pub const init: @This() = .{};
                 @"DAJPPKIBMLB": u32 = 0,
                 @"quest_id": u32 = 0,
                 @"EOHIFCOEFDM": u32 = 0,
-                @"MDLICMPAFBO": bool = false,
+                @"is_init": bool = false,
             };
             pub const encoding_by_field = struct {
                 pub const @"DAJPPKIBMLB": Encoding = .normal;
                 pub const @"quest_id": Encoding = .normal;
                 pub const @"EOHIFCOEFDM": Encoding = .normal;
-                pub const @"MDLICMPAFBO": Encoding = .normal;
+                pub const @"is_init": Encoding = .normal;
             };
         };
         pub const PlayerAccessorySync = struct {
@@ -5280,7 +5280,7 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
             @"retcode": i32 = 0,
             @"LELEEEMBDMG": u32 = 0,
             @"HENDGHLJDPB": u32 = 0,
-            @"ILHONMNCAAK": []const GBPHLMLOAIG = &.{},
+            @"progress_list": []const GBPHLMLOAIG = &.{},
             @"JJIFBPIGLHM": u32 = 0,
             pub const xor_by_field = struct {
                 pub const @"retcode": u31 = 2492;
@@ -5294,7 +5294,7 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
                 @"retcode" = 6,
                 @"LELEEEMBDMG" = 10,
                 @"HENDGHLJDPB" = 12,
-                @"ILHONMNCAAK" = 14,
+                @"progress_list" = 14,
                 @"JJIFBPIGLHM" = 15,
                 _,
             };
@@ -5304,14 +5304,14 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
                 @"retcode": i32 = 0,
                 @"LELEEEMBDMG": u32 = 0,
                 @"HENDGHLJDPB": u32 = 0,
-                @"ILHONMNCAAK": Iterator(GBPHLMLOAIG.Decoded) = .empty,
+                @"progress_list": Iterator(GBPHLMLOAIG.Decoded) = .empty,
                 @"JJIFBPIGLHM": u32 = 0,
             };
             pub const encoding_by_field = struct {
                 pub const @"retcode": Encoding = .normal;
                 pub const @"LELEEEMBDMG": Encoding = .normal;
                 pub const @"HENDGHLJDPB": Encoding = .normal;
-                pub const @"ILHONMNCAAK": Encoding = .normal;
+                pub const @"progress_list": Encoding = .normal;
                 pub const @"JJIFBPIGLHM": Encoding = .normal;
             };
         };
@@ -7027,22 +7027,22 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
         };
         pub const GCHBGDCKBCC = struct {
             pub const message_name = "GCHBGDCKBCC";
-            @"MDLICMPAFBO": bool = false,
+            @"is_init": bool = false,
             pub const xor_by_field = struct {
             };
             pub const oneof_by_field = struct {
             };
             pub const FieldNumber = enum(u29) {
-                @"MDLICMPAFBO" = 1,
+                @"is_init" = 1,
                 _,
             };
             pub const Decoded = struct {
                 pub const Parent = GCHBGDCKBCC;
                 pub const init: @This() = .{};
-                @"MDLICMPAFBO": bool = false,
+                @"is_init": bool = false,
             };
             pub const encoding_by_field = struct {
-                pub const @"MDLICMPAFBO": Encoding = .normal;
+                pub const @"is_init": Encoding = .normal;
             };
         };
         pub const PMCJDNDIINL = struct {
@@ -8251,12 +8251,12 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
                 pub const @"OIGEMGHPKAI": Encoding = .normal;
             };
         };
-        pub const LIMAOOMFHIM = struct {
-            pub const message_name = "LIMAOOMFHIM";
+        pub const BossBattleInfo = struct {
+            pub const message_name = "BossBattleInfo";
             @"JGDLFGLDBMI": ?DHFGNFHDDHI = null,
             @"NABHEJBFDHO": ?PEABNNEADGK = null,
-            @"GCOIAONPMIB": ?CEKKOKDOHLN = null,
-            @"NOBIEGFHILM": ?AHBNGEKDNPJ = null,
+            @"boss": ?BossInfo = null,
+            @"double_elite": ?DoubleEliteInfo = null,
             pub const xor_by_field = struct {
             };
             pub const oneof_by_field = struct {
@@ -8264,23 +8264,23 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
             pub const FieldNumber = enum(u29) {
                 @"JGDLFGLDBMI" = 1,
                 @"NABHEJBFDHO" = 4,
-                @"GCOIAONPMIB" = 9,
-                @"NOBIEGFHILM" = 10,
+                @"boss" = 9,
+                @"double_elite" = 10,
                 _,
             };
             pub const Decoded = struct {
-                pub const Parent = LIMAOOMFHIM;
+                pub const Parent = BossBattleInfo;
                 pub const init: @This() = .{};
                 @"JGDLFGLDBMI": ?DHFGNFHDDHI.Decoded = null,
                 @"NABHEJBFDHO": ?PEABNNEADGK.Decoded = null,
-                @"GCOIAONPMIB": ?CEKKOKDOHLN.Decoded = null,
-                @"NOBIEGFHILM": ?AHBNGEKDNPJ.Decoded = null,
+                @"boss": ?BossInfo.Decoded = null,
+                @"double_elite": ?DoubleEliteInfo.Decoded = null,
             };
             pub const encoding_by_field = struct {
                 pub const @"JGDLFGLDBMI": Encoding = .normal;
                 pub const @"NABHEJBFDHO": Encoding = .normal;
-                pub const @"GCOIAONPMIB": Encoding = .normal;
-                pub const @"NOBIEGFHILM": Encoding = .normal;
+                pub const @"boss": Encoding = .normal;
+                pub const @"double_elite": Encoding = .normal;
             };
         };
         pub const EEPIFBDDOGP = struct {
@@ -13370,11 +13370,11 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
                 pub const @"MCBFEEEJILD": Encoding = .normal;
             };
         };
-        pub const CLLENHCMIKF = struct {
-            pub const message_name = "CLLENHCMIKF";
+        pub const BattleInfo = struct {
+            pub const message_name = "BattleInfo";
             @"IEMENJJKLHE": []const KeyValue(u32, OKHAEIHPBEH) = &.{},
             @"HJHJGNCBHEP": []const KeyValue(u32, OKHAEIHPBEH) = &.{},
-            @"LHPBBPIMAIP": ?LIMAOOMFHIM = null,
+            @"battle_info": ?BossBattleInfo = null,
             pub const xor_by_field = struct {
             };
             pub const oneof_by_field = struct {
@@ -13382,20 +13382,20 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
             pub const FieldNumber = enum(u29) {
                 @"IEMENJJKLHE" = 1,
                 @"HJHJGNCBHEP" = 4,
-                @"LHPBBPIMAIP" = 14,
+                @"battle_info" = 14,
                 _,
             };
             pub const Decoded = struct {
-                pub const Parent = CLLENHCMIKF;
+                pub const Parent = BattleInfo;
                 pub const init: @This() = .{};
                 @"IEMENJJKLHE": Iterator(KeyValue(u32, ?OKHAEIHPBEH.Decoded).Decoded) = .empty,
                 @"HJHJGNCBHEP": Iterator(KeyValue(u32, ?OKHAEIHPBEH.Decoded).Decoded) = .empty,
-                @"LHPBBPIMAIP": ?LIMAOOMFHIM.Decoded = null,
+                @"battle_info": ?BossBattleInfo.Decoded = null,
             };
             pub const encoding_by_field = struct {
                 pub const @"IEMENJJKLHE": Encoding = .normal;
                 pub const @"HJHJGNCBHEP": Encoding = .normal;
-                pub const @"LHPBBPIMAIP": Encoding = .normal;
+                pub const @"battle_info": Encoding = .normal;
             };
         };
         pub const FOHHCIJICIH = struct {
@@ -13907,7 +13907,7 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
         pub const CBLHMGFPLMJ = struct {
             pub const message_name = "CBLHMGFPLMJ";
             pub const cmd_id: u16 = 5220;
-            @"MDLICMPAFBO": bool = false,
+            @"is_init": bool = false,
             @"FADLDFAJPAH": u32 = 0,
             pub const xor_by_field = struct {
                 pub const @"FADLDFAJPAH": u31 = 7714;
@@ -13915,18 +13915,18 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
             pub const oneof_by_field = struct {
             };
             pub const FieldNumber = enum(u29) {
-                @"MDLICMPAFBO" = 13,
+                @"is_init" = 13,
                 @"FADLDFAJPAH" = 15,
                 _,
             };
             pub const Decoded = struct {
                 pub const Parent = CBLHMGFPLMJ;
                 pub const init: @This() = .{};
-                @"MDLICMPAFBO": bool = false,
+                @"is_init": bool = false,
                 @"FADLDFAJPAH": u32 = 0,
             };
             pub const encoding_by_field = struct {
-                pub const @"MDLICMPAFBO": Encoding = .normal;
+                pub const @"is_init": Encoding = .normal;
                 pub const @"FADLDFAJPAH": Encoding = .normal;
             };
         };
@@ -17316,8 +17316,8 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
                 pub const @"LIAAGDKKAKH": Encoding = .normal;
             };
         };
-        pub const NIDMEFIFIPN = struct {
-            pub const message_name = "NIDMEFIFIPN";
+        pub const GetBattleInfoCsReq = struct {
+            pub const message_name = "GetBattleInfoCsReq";
             pub const cmd_id: u16 = 1444;
             pub const xor_by_field = struct {
             };
@@ -17327,7 +17327,7 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
                 _,
             };
             pub const Decoded = struct {
-                pub const Parent = NIDMEFIFIPN;
+                pub const Parent = GetBattleInfoCsReq;
                 pub const init: @This() = .{};
             };
             pub const encoding_by_field = struct {
@@ -30033,7 +30033,7 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
         };
         pub const EFFOOCFGJOJ = struct {
             pub const message_name = "EFFOOCFGJOJ";
-            @"MDLICMPAFBO": bool = false,
+            @"is_init": bool = false,
             @"IFEKPPJLFJB": bool = false,
             @"MCNCCKOGCJK": bool = false,
             @"KDBNJNNNCKP": u32 = 0,
@@ -30045,7 +30045,7 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
             pub const oneof_by_field = struct {
             };
             pub const FieldNumber = enum(u29) {
-                @"MDLICMPAFBO" = 1,
+                @"is_init" = 1,
                 @"IFEKPPJLFJB" = 2,
                 @"MCNCCKOGCJK" = 3,
                 @"KDBNJNNNCKP" = 4,
@@ -30057,7 +30057,7 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
             pub const Decoded = struct {
                 pub const Parent = EFFOOCFGJOJ;
                 pub const init: @This() = .{};
-                @"MDLICMPAFBO": bool = false,
+                @"is_init": bool = false,
                 @"IFEKPPJLFJB": bool = false,
                 @"MCNCCKOGCJK": bool = false,
                 @"KDBNJNNNCKP": u32 = 0,
@@ -30066,7 +30066,7 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
                 @"MHMOHMBMACB": bool = false,
             };
             pub const encoding_by_field = struct {
-                pub const @"MDLICMPAFBO": Encoding = .normal;
+                pub const @"is_init": Encoding = .normal;
                 pub const @"IFEKPPJLFJB": Encoding = .normal;
                 pub const @"MCNCCKOGCJK": Encoding = .normal;
                 pub const @"KDBNJNNNCKP": Encoding = .normal;
@@ -33247,7 +33247,7 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
             @"LHPIINHMDCP": ?MBJPJGMMNKJ = null,
             @"CENKEANENBJ": ?HPFEHKENJAO = null,
             @"CKLNLEHKGPL": u32 = 0,
-            @"JKIONKHOMPI": ?JGPEIJAJLPD = null,
+            @"boss_battle_dungeon": ?JGPEIJAJLPD = null,
             pub const xor_by_field = struct {
                 pub const @"BPHFMIGNMGJ": u31 = 15068;
                 pub const @"LDKGNKMBAIE": u31 = 3503;
@@ -33285,7 +33285,7 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
                 @"LHPIINHMDCP" = 1498,
                 @"CENKEANENBJ" = 1576,
                 @"CKLNLEHKGPL" = 1740,
-                @"JKIONKHOMPI" = 1823,
+                @"boss_battle_dungeon" = 1823,
                 _,
             };
             pub const Decoded = struct {
@@ -33320,7 +33320,7 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
                 @"LHPIINHMDCP": ?MBJPJGMMNKJ.Decoded = null,
                 @"CENKEANENBJ": ?HPFEHKENJAO.Decoded = null,
                 @"CKLNLEHKGPL": u32 = 0,
-                @"JKIONKHOMPI": ?JGPEIJAJLPD.Decoded = null,
+                @"boss_battle_dungeon": ?JGPEIJAJLPD.Decoded = null,
             };
             pub const encoding_by_field = struct {
                 pub const @"CIKEIHKFFGN": Encoding = .normal;
@@ -33352,7 +33352,7 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
                 pub const @"LHPIINHMDCP": Encoding = .normal;
                 pub const @"CENKEANENBJ": Encoding = .normal;
                 pub const @"CKLNLEHKGPL": Encoding = .normal;
-                pub const @"JKIONKHOMPI": Encoding = .normal;
+                pub const @"boss_battle_dungeon": Encoding = .normal;
             };
         };
         pub const OGFILFJOPHC = struct {
@@ -37793,14 +37793,14 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
         };
         pub const DMIPPOHLKOG = struct {
             pub const message_name = "DMIPPOHLKOG";
-            @"BJICMEODLJH": u32 = 0,
+            @"last_difficulty": u32 = 0,
             @"HLLEKMMHIKN": []const u32 = &.{},
             @"FCMLNBJIPHP": u32 = 0,
             @"MJLDKLMNNBI": u32 = 0,
             @"AFMKNPNOIOF": i32 = 0,
             @"ADJINMDIIJH": i32 = 0,
             pub const xor_by_field = struct {
-                pub const @"BJICMEODLJH": u31 = 11394;
+                pub const @"last_difficulty": u31 = 11394;
                 pub const @"FCMLNBJIPHP": u31 = 8518;
                 pub const @"MJLDKLMNNBI": u31 = 12649;
                 pub const @"AFMKNPNOIOF": u31 = 15579;
@@ -37809,7 +37809,7 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
             pub const oneof_by_field = struct {
             };
             pub const FieldNumber = enum(u29) {
-                @"BJICMEODLJH" = 3,
+                @"last_difficulty" = 3,
                 @"HLLEKMMHIKN" = 4,
                 @"FCMLNBJIPHP" = 5,
                 @"MJLDKLMNNBI" = 6,
@@ -37820,7 +37820,7 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
             pub const Decoded = struct {
                 pub const Parent = DMIPPOHLKOG;
                 pub const init: @This() = .{};
-                @"BJICMEODLJH": u32 = 0,
+                @"last_difficulty": u32 = 0,
                 @"HLLEKMMHIKN": Iterator(u32) = .empty,
                 @"FCMLNBJIPHP": u32 = 0,
                 @"MJLDKLMNNBI": u32 = 0,
@@ -37828,7 +37828,7 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
                 @"ADJINMDIIJH": i32 = 0,
             };
             pub const encoding_by_field = struct {
-                pub const @"BJICMEODLJH": Encoding = .normal;
+                pub const @"last_difficulty": Encoding = .normal;
                 pub const @"HLLEKMMHIKN": Encoding = .normal;
                 pub const @"FCMLNBJIPHP": Encoding = .normal;
                 pub const @"MJLDKLMNNBI": Encoding = .normal;
@@ -55109,14 +55109,14 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
                 pub const @"EDIAKFNCGGF": Encoding = .normal;
             };
         };
-        pub const DPJOJHDPDMH = struct {
-            pub const message_name = "DPJOJHDPDMH";
+        pub const BossBattleDungeonInfo = struct {
+            pub const message_name = "BossBattleDungeonInfo";
             @"HGJKILNAFNM": bool = false,
             @"KKNHCHGNHCO": bool = false,
-            @"FMPGNBMDONI": u32 = 0,
+            @"difficulty": u32 = 0,
             @"FODLIMONJOF": u32 = 0,
             pub const xor_by_field = struct {
-                pub const @"FMPGNBMDONI": u31 = 8374;
+                pub const @"difficulty": u31 = 8374;
                 pub const @"FODLIMONJOF": u31 = 10136;
             };
             pub const oneof_by_field = struct {
@@ -55124,22 +55124,22 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
             pub const FieldNumber = enum(u29) {
                 @"HGJKILNAFNM" = 3,
                 @"KKNHCHGNHCO" = 8,
-                @"FMPGNBMDONI" = 9,
+                @"difficulty" = 9,
                 @"FODLIMONJOF" = 11,
                 _,
             };
             pub const Decoded = struct {
-                pub const Parent = DPJOJHDPDMH;
+                pub const Parent = BossBattleDungeonInfo;
                 pub const init: @This() = .{};
                 @"HGJKILNAFNM": bool = false,
                 @"KKNHCHGNHCO": bool = false,
-                @"FMPGNBMDONI": u32 = 0,
+                @"difficulty": u32 = 0,
                 @"FODLIMONJOF": u32 = 0,
             };
             pub const encoding_by_field = struct {
                 pub const @"HGJKILNAFNM": Encoding = .normal;
                 pub const @"KKNHCHGNHCO": Encoding = .normal;
-                pub const @"FMPGNBMDONI": Encoding = .normal;
+                pub const @"difficulty": Encoding = .normal;
                 pub const @"FODLIMONJOF": Encoding = .normal;
             };
         };
@@ -57894,11 +57894,11 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
                 pub const @"DNPEEDEOFNA": Encoding = .normal;
             };
         };
-        pub const JCPINAGJBAO = struct {
-            pub const message_name = "JCPINAGJBAO";
+        pub const GetBattleInfoScRsp = struct {
+            pub const message_name = "GetBattleInfoScRsp";
             pub const cmd_id: u16 = 4843;
             @"retcode": i32 = 0,
-            @"LHPBBPIMAIP": ?CLLENHCMIKF = null,
+            @"battle_info": ?BattleInfo = null,
             pub const xor_by_field = struct {
                 pub const @"retcode": u31 = 942;
             };
@@ -57906,18 +57906,18 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
             };
             pub const FieldNumber = enum(u29) {
                 @"retcode" = 5,
-                @"LHPBBPIMAIP" = 10,
+                @"battle_info" = 10,
                 _,
             };
             pub const Decoded = struct {
-                pub const Parent = JCPINAGJBAO;
+                pub const Parent = GetBattleInfoScRsp;
                 pub const init: @This() = .{};
                 @"retcode": i32 = 0,
-                @"LHPBBPIMAIP": ?CLLENHCMIKF.Decoded = null,
+                @"battle_info": ?BattleInfo.Decoded = null,
             };
             pub const encoding_by_field = struct {
                 pub const @"retcode": Encoding = .normal;
-                pub const @"LHPBBPIMAIP": Encoding = .normal;
+                pub const @"battle_info": Encoding = .normal;
             };
         };
         pub const FAJELBHKPCA = struct {
@@ -77224,22 +77224,22 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
         };
         pub const MNNCKOFOFOH = struct {
             pub const message_name = "MNNCKOFOFOH";
-            @"ILHONMNCAAK": []const LBEHJPOOJEA = &.{},
+            @"progress_list": []const LBEHJPOOJEA = &.{},
             pub const xor_by_field = struct {
             };
             pub const oneof_by_field = struct {
             };
             pub const FieldNumber = enum(u29) {
-                @"ILHONMNCAAK" = 1,
+                @"progress_list" = 1,
                 _,
             };
             pub const Decoded = struct {
                 pub const Parent = MNNCKOFOFOH;
                 pub const init: @This() = .{};
-                @"ILHONMNCAAK": Iterator(LBEHJPOOJEA.Decoded) = .empty,
+                @"progress_list": Iterator(LBEHJPOOJEA.Decoded) = .empty,
             };
             pub const encoding_by_field = struct {
-                pub const @"ILHONMNCAAK": Encoding = .normal;
+                pub const @"progress_list": Encoding = .normal;
             };
         };
         pub const HNADGAOPFLJ = struct {
@@ -79202,13 +79202,13 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
             @"NOALPAMOEIB": []const u32 = &.{},
             @"DLIDKDNAPON": []const PLKIFIEMMBN = &.{},
             @"PIPEMEEEMOB": []const u32 = &.{},
-            @"OMODIINODAH": u32 = 0,
+            @"selected_difficulty": u32 = 0,
             @"CBGEPIOJHCB": []const u32 = &.{},
             @"FBOEBJKKEHL": []const u32 = &.{},
             @"JKNKPKJKHAI": []const ACJFFCOGEKA = &.{},
             @"UNK_ODEGKNKCFPE_72": []const u32 = &.{},
             pub const xor_by_field = struct {
-                pub const @"OMODIINODAH": u31 = 9075;
+                pub const @"selected_difficulty": u31 = 9075;
             };
             pub const oneof_by_field = struct {
             };
@@ -79218,7 +79218,7 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
                 @"NOALPAMOEIB" = 5,
                 @"DLIDKDNAPON" = 6,
                 @"PIPEMEEEMOB" = 8,
-                @"OMODIINODAH" = 9,
+                @"selected_difficulty" = 9,
                 @"CBGEPIOJHCB" = 10,
                 @"FBOEBJKKEHL" = 11,
                 @"JKNKPKJKHAI" = 12,
@@ -79233,7 +79233,7 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
                 @"NOALPAMOEIB": Iterator(u32) = .empty,
                 @"DLIDKDNAPON": Iterator(PLKIFIEMMBN.Decoded) = .empty,
                 @"PIPEMEEEMOB": Iterator(u32) = .empty,
-                @"OMODIINODAH": u32 = 0,
+                @"selected_difficulty": u32 = 0,
                 @"CBGEPIOJHCB": Iterator(u32) = .empty,
                 @"FBOEBJKKEHL": Iterator(u32) = .empty,
                 @"JKNKPKJKHAI": Iterator(ACJFFCOGEKA.Decoded) = .empty,
@@ -79245,7 +79245,7 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
                 pub const @"NOALPAMOEIB": Encoding = .normal;
                 pub const @"DLIDKDNAPON": Encoding = .normal;
                 pub const @"PIPEMEEEMOB": Encoding = .normal;
-                pub const @"OMODIINODAH": Encoding = .normal;
+                pub const @"selected_difficulty": Encoding = .normal;
                 pub const @"CBGEPIOJHCB": Encoding = .normal;
                 pub const @"FBOEBJKKEHL": Encoding = .normal;
                 pub const @"JKNKPKJKHAI": Encoding = .normal;
@@ -79711,8 +79711,8 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
         };
         pub const BKBOLKPHPDA = struct {
             pub const message_name = "BKBOLKPHPDA";
-            @"NOBIEGFHILM": ?ECGFFLMNLAH = null,
-            @"GCOIAONPMIB": ?DMIPPOHLKOG = null,
+            @"double_elite": ?ECGFFLMNLAH = null,
+            @"boss": ?DMIPPOHLKOG = null,
             @"BFHCAMLFKFI": ?MEOOJFOPJKC = null,
             @"JGDLFGLDBMI": ?OMAKMFPDIGD = null,
             @"NABHEJBFDHO": ?MOLDCDOLDHC = null,
@@ -79721,8 +79721,8 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
             pub const oneof_by_field = struct {
             };
             pub const FieldNumber = enum(u29) {
-                @"NOBIEGFHILM" = 1,
-                @"GCOIAONPMIB" = 3,
+                @"double_elite" = 1,
+                @"boss" = 3,
                 @"BFHCAMLFKFI" = 4,
                 @"JGDLFGLDBMI" = 10,
                 @"NABHEJBFDHO" = 15,
@@ -79731,15 +79731,15 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
             pub const Decoded = struct {
                 pub const Parent = BKBOLKPHPDA;
                 pub const init: @This() = .{};
-                @"NOBIEGFHILM": ?ECGFFLMNLAH.Decoded = null,
-                @"GCOIAONPMIB": ?DMIPPOHLKOG.Decoded = null,
+                @"double_elite": ?ECGFFLMNLAH.Decoded = null,
+                @"boss": ?DMIPPOHLKOG.Decoded = null,
                 @"BFHCAMLFKFI": ?MEOOJFOPJKC.Decoded = null,
                 @"JGDLFGLDBMI": ?OMAKMFPDIGD.Decoded = null,
                 @"NABHEJBFDHO": ?MOLDCDOLDHC.Decoded = null,
             };
             pub const encoding_by_field = struct {
-                pub const @"NOBIEGFHILM": Encoding = .normal;
-                pub const @"GCOIAONPMIB": Encoding = .normal;
+                pub const @"double_elite": Encoding = .normal;
+                pub const @"boss": Encoding = .normal;
                 pub const @"BFHCAMLFKFI": Encoding = .normal;
                 pub const @"JGDLFGLDBMI": Encoding = .normal;
                 pub const @"NABHEJBFDHO": Encoding = .normal;
@@ -89088,16 +89088,16 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
                 pub const @"BNNJICPLEFI": Encoding = .normal;
             };
         };
-        pub const CEKKOKDOHLN = struct {
-            pub const message_name = "CEKKOKDOHLN";
-            @"BJICMEODLJH": u32 = 0,
+        pub const BossInfo = struct {
+            pub const message_name = "BossInfo";
+            @"last_difficulty": u32 = 0,
             @"ADJINMDIIJH": i32 = 0,
             @"FCMLNBJIPHP": u32 = 0,
             @"AFMKNPNOIOF": i32 = 0,
-            @"FLOOMMILBCO": []const u32 = &.{},
+            @"unlocked_difficulty_list": []const u32 = &.{},
             @"MJLDKLMNNBI": u32 = 0,
             pub const xor_by_field = struct {
-                pub const @"BJICMEODLJH": u31 = 323;
+                pub const @"last_difficulty": u31 = 323;
                 pub const @"ADJINMDIIJH": u31 = 12758;
                 pub const @"FCMLNBJIPHP": u31 = 4690;
                 pub const @"AFMKNPNOIOF": u31 = 11652;
@@ -89106,30 +89106,30 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
             pub const oneof_by_field = struct {
             };
             pub const FieldNumber = enum(u29) {
-                @"BJICMEODLJH" = 2,
+                @"last_difficulty" = 2,
                 @"ADJINMDIIJH" = 3,
                 @"FCMLNBJIPHP" = 5,
                 @"AFMKNPNOIOF" = 11,
-                @"FLOOMMILBCO" = 13,
+                @"unlocked_difficulty_list" = 13,
                 @"MJLDKLMNNBI" = 14,
                 _,
             };
             pub const Decoded = struct {
-                pub const Parent = CEKKOKDOHLN;
+                pub const Parent = BossInfo;
                 pub const init: @This() = .{};
-                @"BJICMEODLJH": u32 = 0,
+                @"last_difficulty": u32 = 0,
                 @"ADJINMDIIJH": i32 = 0,
                 @"FCMLNBJIPHP": u32 = 0,
                 @"AFMKNPNOIOF": i32 = 0,
-                @"FLOOMMILBCO": Iterator(u32) = .empty,
+                @"unlocked_difficulty_list": Iterator(u32) = .empty,
                 @"MJLDKLMNNBI": u32 = 0,
             };
             pub const encoding_by_field = struct {
-                pub const @"BJICMEODLJH": Encoding = .normal;
+                pub const @"last_difficulty": Encoding = .normal;
                 pub const @"ADJINMDIIJH": Encoding = .normal;
                 pub const @"FCMLNBJIPHP": Encoding = .normal;
                 pub const @"AFMKNPNOIOF": Encoding = .normal;
-                pub const @"FLOOMMILBCO": Encoding = .normal;
+                pub const @"unlocked_difficulty_list": Encoding = .normal;
                 pub const @"MJLDKLMNNBI": Encoding = .normal;
             };
         };
@@ -91372,22 +91372,22 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
         };
         pub const KMCBMMCDOCP = struct {
             pub const message_name = "KMCBMMCDOCP";
-            @"MDLICMPAFBO": bool = false,
+            @"is_init": bool = false,
             pub const xor_by_field = struct {
             };
             pub const oneof_by_field = struct {
             };
             pub const FieldNumber = enum(u29) {
-                @"MDLICMPAFBO" = 15,
+                @"is_init" = 15,
                 _,
             };
             pub const Decoded = struct {
                 pub const Parent = KMCBMMCDOCP;
                 pub const init: @This() = .{};
-                @"MDLICMPAFBO": bool = false,
+                @"is_init": bool = false,
             };
             pub const encoding_by_field = struct {
-                pub const @"MDLICMPAFBO": Encoding = .normal;
+                pub const @"is_init": Encoding = .normal;
             };
         };
         pub const OHEECHNKHMG = struct {
@@ -95454,7 +95454,7 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
             @"LBJDCAFFHIE": ?ACDNEKKOJAM = null,
             @"retcode": i32 = 0,
             @"HELMPIGLCHM": []const KeyValue(u32, ACDNEKKOJAM) = &.{},
-            @"ILHONMNCAAK": []const JMIOIFLFNKJ = &.{},
+            @"progress_list": []const JMIOIFLFNKJ = &.{},
             pub const xor_by_field = struct {
                 pub const @"retcode": u31 = 6942;
             };
@@ -95464,7 +95464,7 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
                 @"LBJDCAFFHIE" = 2,
                 @"retcode" = 5,
                 @"HELMPIGLCHM" = 11,
-                @"ILHONMNCAAK" = 12,
+                @"progress_list" = 12,
                 _,
             };
             pub const Decoded = struct {
@@ -95473,13 +95473,13 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
                 @"LBJDCAFFHIE": ?ACDNEKKOJAM.Decoded = null,
                 @"retcode": i32 = 0,
                 @"HELMPIGLCHM": Iterator(KeyValue(u32, ?ACDNEKKOJAM.Decoded).Decoded) = .empty,
-                @"ILHONMNCAAK": Iterator(JMIOIFLFNKJ.Decoded) = .empty,
+                @"progress_list": Iterator(JMIOIFLFNKJ.Decoded) = .empty,
             };
             pub const encoding_by_field = struct {
                 pub const @"LBJDCAFFHIE": Encoding = .normal;
                 pub const @"retcode": Encoding = .normal;
                 pub const @"HELMPIGLCHM": Encoding = .normal;
-                pub const @"ILHONMNCAAK": Encoding = .normal;
+                pub const @"progress_list": Encoding = .normal;
             };
         };
         pub const KAKOBCKNMKN = struct {
@@ -106903,18 +106903,18 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
             pub const message_name = "JGPEIJAJLPD";
             @"FODLIMONJOF": u32 = 0,
             @"KKNHCHGNHCO": bool = false,
-            @"FMPGNBMDONI": u32 = 0,
+            @"difficulty": u32 = 0,
             @"HGJKILNAFNM": bool = false,
             pub const xor_by_field = struct {
                 pub const @"FODLIMONJOF": u31 = 544;
-                pub const @"FMPGNBMDONI": u31 = 14125;
+                pub const @"difficulty": u31 = 14125;
             };
             pub const oneof_by_field = struct {
             };
             pub const FieldNumber = enum(u29) {
                 @"FODLIMONJOF" = 3,
                 @"KKNHCHGNHCO" = 4,
-                @"FMPGNBMDONI" = 10,
+                @"difficulty" = 10,
                 @"HGJKILNAFNM" = 15,
                 _,
             };
@@ -106923,13 +106923,13 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
                 pub const init: @This() = .{};
                 @"FODLIMONJOF": u32 = 0,
                 @"KKNHCHGNHCO": bool = false,
-                @"FMPGNBMDONI": u32 = 0,
+                @"difficulty": u32 = 0,
                 @"HGJKILNAFNM": bool = false,
             };
             pub const encoding_by_field = struct {
                 pub const @"FODLIMONJOF": Encoding = .normal;
                 pub const @"KKNHCHGNHCO": Encoding = .normal;
-                pub const @"FMPGNBMDONI": Encoding = .normal;
+                pub const @"difficulty": Encoding = .normal;
                 pub const @"HGJKILNAFNM": Encoding = .normal;
             };
         };
@@ -117265,8 +117265,8 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
                 pub const @"LEBDIMEDIGP": Encoding = .normal;
             };
         };
-        pub const EONBJEGFGAA = struct {
-            pub const message_name = "EONBJEGFGAA";
+        pub const BeginBossBattleCsReq = struct {
+            pub const message_name = "BeginBossBattleCsReq";
             pub const cmd_id: u16 = 1231;
             @"KKNHCHGNHCO": bool = false,
             @"HGJKILNAFNM": bool = false,
@@ -117309,7 +117309,7 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
                 _,
             };
             pub const Decoded = struct {
-                pub const Parent = EONBJEGFGAA;
+                pub const Parent = BeginBossBattleCsReq;
                 pub const init: @This() = .{};
                 @"KKNHCHGNHCO": bool = false,
                 @"HGJKILNAFNM": bool = false,
@@ -120456,7 +120456,7 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
             @"LHPIINHMDCP": ?LKKINILIBMH = null,
             @"MPLILKOBKLJ": ?HNEJCAHBNIB = null,
             @"hadal_zone": ?JIPANBEGGIA = null,
-            @"JKIONKHOMPI": ?MDCKELIACPD = null,
+            @"boss_battle_dungeon": ?MDCKELIACPD = null,
             pub const xor_by_field = struct {
                 pub const @"AJDNOJJIEAH": u31 = 11817;
                 pub const @"LDKGNKMBAIE": u31 = 1070;
@@ -120473,7 +120473,7 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
                 @"LHPIINHMDCP" = 68,
                 @"MPLILKOBKLJ" = 428,
                 @"hadal_zone" = 764,
-                @"JKIONKHOMPI" = 790,
+                @"boss_battle_dungeon" = 790,
                 _,
             };
             pub const Decoded = struct {
@@ -120486,7 +120486,7 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
                 @"LHPIINHMDCP": ?LKKINILIBMH.Decoded = null,
                 @"MPLILKOBKLJ": ?HNEJCAHBNIB.Decoded = null,
                 @"hadal_zone": ?JIPANBEGGIA.Decoded = null,
-                @"JKIONKHOMPI": ?MDCKELIACPD.Decoded = null,
+                @"boss_battle_dungeon": ?MDCKELIACPD.Decoded = null,
             };
             pub const encoding_by_field = struct {
                 pub const @"AJDNOJJIEAH": Encoding = .normal;
@@ -120496,7 +120496,7 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
                 pub const @"LHPIINHMDCP": Encoding = .normal;
                 pub const @"MPLILKOBKLJ": Encoding = .normal;
                 pub const @"hadal_zone": Encoding = .normal;
-                pub const @"JKIONKHOMPI": Encoding = .normal;
+                pub const @"boss_battle_dungeon": Encoding = .normal;
             };
         };
         pub const GINHNHEMLLG = struct {
@@ -126910,20 +126910,20 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
         pub const OGEGEDAMLHH = struct {
             pub const message_name = "OGEGEDAMLHH";
             @"GCLNCDEFPNG": []const u32 = &.{},
-            @"OMODIINODAH": u32 = 0,
+            @"selected_difficulty": u32 = 0,
             @"PDEDADJAJOO": []const u32 = &.{},
             @"UNK_OGEGEDAMLHH_72": []const u32 = &.{},
             @"LFOLEALBOHB": []const u32 = &.{},
             @"DLIDKDNAPON": []const PLKIFIEMMBN = &.{},
             @"FBOEBJKKEHL": []const u32 = &.{},
             pub const xor_by_field = struct {
-                pub const @"OMODIINODAH": u31 = 2460;
+                pub const @"selected_difficulty": u31 = 2460;
             };
             pub const oneof_by_field = struct {
             };
             pub const FieldNumber = enum(u29) {
                 @"GCLNCDEFPNG" = 1,
-                @"OMODIINODAH" = 4,
+                @"selected_difficulty" = 4,
                 @"PDEDADJAJOO" = 7,
                 @"UNK_OGEGEDAMLHH_72" = 8,
                 @"LFOLEALBOHB" = 12,
@@ -126935,7 +126935,7 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
                 pub const Parent = OGEGEDAMLHH;
                 pub const init: @This() = .{};
                 @"GCLNCDEFPNG": Iterator(u32) = .empty,
-                @"OMODIINODAH": u32 = 0,
+                @"selected_difficulty": u32 = 0,
                 @"PDEDADJAJOO": Iterator(u32) = .empty,
                 @"UNK_OGEGEDAMLHH_72": Iterator(u32) = .empty,
                 @"LFOLEALBOHB": Iterator(u32) = .empty,
@@ -126944,7 +126944,7 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
             };
             pub const encoding_by_field = struct {
                 pub const @"GCLNCDEFPNG": Encoding = .normal;
-                pub const @"OMODIINODAH": Encoding = .normal;
+                pub const @"selected_difficulty": Encoding = .normal;
                 pub const @"PDEDADJAJOO": Encoding = .normal;
                 pub const @"UNK_OGEGEDAMLHH_72": Encoding = .normal;
                 pub const @"LFOLEALBOHB": Encoding = .normal;
@@ -135977,13 +135977,13 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
             @"buddy_list": []const BuddyUnitInfo = &.{},
             @"CBLMKNGNNEJ": u32 = 0,
             @"DCJKCEHJKMM": []const u32 = &.{},
-            @"JKIONKHOMPI": ?DPJOJHDPDMH = null,
+            @"boss_battle_dungeon": ?BossBattleDungeonInfo = null,
             @"KCAEABKLHNL": ?CEADHGPFLDC = null,
             @"GHJEOALAKNG": []const AvatarUnitInfo = &.{},
             @"BCHDFOANNJP": ?GKNGDEIMNEO = null,
             @"BNBGEAKNGIM": ?DBDKDMILMEC = null,
             @"JOMFKNFBPMM": []const DFDAMEFEAOB = &.{},
-            @"IHGGAPGEOMN": ?EANGDLDELDO = null,
+            @"double_elite_dungeon": ?DoubleEliteDungeonInfo = null,
             @"ACGFALOONPG": bool = false,
             @"EIDDPLJIAHD": ?ONJDEDEPFPH = null,
             @"BKLIJNEBAAI": ?HLLMGLGBNIH = null,
@@ -136040,13 +136040,13 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
                 @"buddy_list" = 284,
                 @"CBLMKNGNNEJ" = 330,
                 @"DCJKCEHJKMM" = 331,
-                @"JKIONKHOMPI" = 336,
+                @"boss_battle_dungeon" = 336,
                 @"KCAEABKLHNL" = 365,
                 @"GHJEOALAKNG" = 367,
                 @"BCHDFOANNJP" = 478,
                 @"BNBGEAKNGIM" = 814,
                 @"JOMFKNFBPMM" = 870,
-                @"IHGGAPGEOMN" = 929,
+                @"double_elite_dungeon" = 929,
                 @"ACGFALOONPG" = 995,
                 @"EIDDPLJIAHD" = 1048,
                 @"BKLIJNEBAAI" = 1077,
@@ -136093,13 +136093,13 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
                 @"buddy_list": Iterator(BuddyUnitInfo.Decoded) = .empty,
                 @"CBLMKNGNNEJ": u32 = 0,
                 @"DCJKCEHJKMM": Iterator(u32) = .empty,
-                @"JKIONKHOMPI": ?DPJOJHDPDMH.Decoded = null,
+                @"boss_battle_dungeon": ?BossBattleDungeonInfo.Decoded = null,
                 @"KCAEABKLHNL": ?CEADHGPFLDC.Decoded = null,
                 @"GHJEOALAKNG": Iterator(AvatarUnitInfo.Decoded) = .empty,
                 @"BCHDFOANNJP": ?GKNGDEIMNEO.Decoded = null,
                 @"BNBGEAKNGIM": ?DBDKDMILMEC.Decoded = null,
                 @"JOMFKNFBPMM": Iterator(DFDAMEFEAOB.Decoded) = .empty,
-                @"IHGGAPGEOMN": ?EANGDLDELDO.Decoded = null,
+                @"double_elite_dungeon": ?DoubleEliteDungeonInfo.Decoded = null,
                 @"ACGFALOONPG": bool = false,
                 @"EIDDPLJIAHD": ?ONJDEDEPFPH.Decoded = null,
                 @"BKLIJNEBAAI": ?HLLMGLGBNIH.Decoded = null,
@@ -136143,13 +136143,13 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
                 pub const @"buddy_list": Encoding = .normal;
                 pub const @"CBLMKNGNNEJ": Encoding = .normal;
                 pub const @"DCJKCEHJKMM": Encoding = .normal;
-                pub const @"JKIONKHOMPI": Encoding = .normal;
+                pub const @"boss_battle_dungeon": Encoding = .normal;
                 pub const @"KCAEABKLHNL": Encoding = .normal;
                 pub const @"GHJEOALAKNG": Encoding = .normal;
                 pub const @"BCHDFOANNJP": Encoding = .normal;
                 pub const @"BNBGEAKNGIM": Encoding = .normal;
                 pub const @"JOMFKNFBPMM": Encoding = .normal;
-                pub const @"IHGGAPGEOMN": Encoding = .normal;
+                pub const @"double_elite_dungeon": Encoding = .normal;
                 pub const @"ACGFALOONPG": Encoding = .normal;
                 pub const @"EIDDPLJIAHD": Encoding = .normal;
                 pub const @"BKLIJNEBAAI": Encoding = .normal;
@@ -141634,7 +141634,7 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
             @"hadal_zone": ?MHNJMLFBNOI = null,
             @"MPLILKOBKLJ": ?DAMFCABCDED = null,
             @"HOKCNCCOOOK": ?EHKOFANMBIJ = null,
-            @"JKIONKHOMPI": ?KMKNCCNKMEK = null,
+            @"boss_battle_dungeon": ?KMKNCCNKMEK = null,
             pub const xor_by_field = struct {
                 pub const @"DKPNLCNOMPH": u31 = 550;
             };
@@ -141649,7 +141649,7 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
                 @"hadal_zone" = 436,
                 @"MPLILKOBKLJ" = 789,
                 @"HOKCNCCOOOK" = 1063,
-                @"JKIONKHOMPI" = 1394,
+                @"boss_battle_dungeon" = 1394,
                 _,
             };
             pub const Decoded = struct {
@@ -141663,7 +141663,7 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
                 @"hadal_zone": ?MHNJMLFBNOI.Decoded = null,
                 @"MPLILKOBKLJ": ?DAMFCABCDED.Decoded = null,
                 @"HOKCNCCOOOK": ?EHKOFANMBIJ.Decoded = null,
-                @"JKIONKHOMPI": ?KMKNCCNKMEK.Decoded = null,
+                @"boss_battle_dungeon": ?KMKNCCNKMEK.Decoded = null,
             };
             pub const encoding_by_field = struct {
                 pub const @"PHFDBPLLABG": Encoding = .normal;
@@ -141674,7 +141674,7 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
                 pub const @"hadal_zone": Encoding = .normal;
                 pub const @"MPLILKOBKLJ": Encoding = .normal;
                 pub const @"HOKCNCCOOOK": Encoding = .normal;
-                pub const @"JKIONKHOMPI": Encoding = .normal;
+                pub const @"boss_battle_dungeon": Encoding = .normal;
             };
         };
         pub const NGJFLJIFGBJ = struct {
@@ -146646,33 +146646,33 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
                 pub const @"OIIKFPGEBLC": Encoding = .normal;
             };
         };
-        pub const AHBNGEKDNPJ = struct {
-            pub const message_name = "AHBNGEKDNPJ";
-            @"OMODIINODAH": u32 = 0,
-            @"ILHONMNCAAK": []const HEMHDCIOHBK = &.{},
-            @"FLOOMMILBCO": []const u32 = &.{},
+        pub const DoubleEliteInfo = struct {
+            pub const message_name = "DoubleEliteInfo";
+            @"selected_difficulty": u32 = 0,
+            @"progress_list": []const DoubleEliteProgress = &.{},
+            @"unlocked_difficulty_list": []const u32 = &.{},
             pub const xor_by_field = struct {
-                pub const @"OMODIINODAH": u31 = 6750;
+                pub const @"selected_difficulty": u31 = 6750;
             };
             pub const oneof_by_field = struct {
             };
             pub const FieldNumber = enum(u29) {
-                @"OMODIINODAH" = 4,
-                @"ILHONMNCAAK" = 10,
-                @"FLOOMMILBCO" = 14,
+                @"selected_difficulty" = 4,
+                @"progress_list" = 10,
+                @"unlocked_difficulty_list" = 14,
                 _,
             };
             pub const Decoded = struct {
-                pub const Parent = AHBNGEKDNPJ;
+                pub const Parent = DoubleEliteInfo;
                 pub const init: @This() = .{};
-                @"OMODIINODAH": u32 = 0,
-                @"ILHONMNCAAK": Iterator(HEMHDCIOHBK.Decoded) = .empty,
-                @"FLOOMMILBCO": Iterator(u32) = .empty,
+                @"selected_difficulty": u32 = 0,
+                @"progress_list": Iterator(DoubleEliteProgress.Decoded) = .empty,
+                @"unlocked_difficulty_list": Iterator(u32) = .empty,
             };
             pub const encoding_by_field = struct {
-                pub const @"OMODIINODAH": Encoding = .normal;
-                pub const @"ILHONMNCAAK": Encoding = .normal;
-                pub const @"FLOOMMILBCO": Encoding = .normal;
+                pub const @"selected_difficulty": Encoding = .normal;
+                pub const @"progress_list": Encoding = .normal;
+                pub const @"unlocked_difficulty_list": Encoding = .normal;
             };
         };
         pub const PlayerKickScNotify = struct {
@@ -153800,31 +153800,31 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
         };
         pub const ECGFFLMNLAH = struct {
             pub const message_name = "ECGFFLMNLAH";
-            @"OMODIINODAH": u32 = 0,
+            @"selected_difficulty": u32 = 0,
             @"HLLEKMMHIKN": []const u32 = &.{},
-            @"ILHONMNCAAK": []const HEMHDCIOHBK = &.{},
+            @"progress_list": []const DoubleEliteProgress = &.{},
             pub const xor_by_field = struct {
-                pub const @"OMODIINODAH": u31 = 6597;
+                pub const @"selected_difficulty": u31 = 6597;
             };
             pub const oneof_by_field = struct {
             };
             pub const FieldNumber = enum(u29) {
-                @"OMODIINODAH" = 1,
+                @"selected_difficulty" = 1,
                 @"HLLEKMMHIKN" = 2,
-                @"ILHONMNCAAK" = 5,
+                @"progress_list" = 5,
                 _,
             };
             pub const Decoded = struct {
                 pub const Parent = ECGFFLMNLAH;
                 pub const init: @This() = .{};
-                @"OMODIINODAH": u32 = 0,
+                @"selected_difficulty": u32 = 0,
                 @"HLLEKMMHIKN": Iterator(u32) = .empty,
-                @"ILHONMNCAAK": Iterator(HEMHDCIOHBK.Decoded) = .empty,
+                @"progress_list": Iterator(DoubleEliteProgress.Decoded) = .empty,
             };
             pub const encoding_by_field = struct {
-                pub const @"OMODIINODAH": Encoding = .normal;
+                pub const @"selected_difficulty": Encoding = .normal;
                 pub const @"HLLEKMMHIKN": Encoding = .normal;
-                pub const @"ILHONMNCAAK": Encoding = .normal;
+                pub const @"progress_list": Encoding = .normal;
             };
         };
         pub const MIKFAKDPHAM = struct {
