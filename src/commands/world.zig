@@ -132,6 +132,8 @@ const UiPage = struct {
         .{ 15001103, .{ .store_id = 2002, .name = "UIBattlePortal_HadalZonePageController" } },
         .{ 15001111, .{ .store_id = 2016, .name = "UIBattlePortal_HadalZoneV2PageController" } },
         .{ 15001106, .{ .store_id = 2010, .name = "UIMainCityTelescopePageController" } },
+        .{ 15001108, .{ .store_id = 2014, .name = "UIDoubleElitePageController" } },
+        .{ 15001109, .{ .store_id = 2012, .name = "UIVRBossBattlePageController" } },
     });
 };
 
