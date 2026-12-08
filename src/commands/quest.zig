@@ -1,4 +1,5 @@
 const std = @import("std");
+const ArrayList = std.ArrayList;
 
 const zigie = @import("../zigie.zig");
 const Player = zigie.Player;
@@ -11,9 +12,37 @@ const StaticIntMap = zigie.StaticIntMap;
 pub fn GetQuestDataCsReq(session: Session(.GetQuestDataCsReq)) !void {
     const request = try session.decodeBody();
 
+    var double_elite_quests: [templates.DoubleEliteQuest.table.count]protobuf.gen.QuestInfo =
+        undefined;
+    var boss_battle_quests: [templates.BossBattleQuest.table.count]protobuf.gen.QuestInfo =
+        undefined;
+
+    for (
+        &double_elite_quests,
+        templates.DoubleEliteQuest.table.items(.id),
+    ) |*quest_info, quest_id| {
+        quest_info.* = .{ .id = quest_id };
+    }
+
+    for (
+        &boss_battle_quests,
+        templates.BossBattleQuest.table.items(.id),
+    ) |*quest_info, quest_id| {
+        quest_info.* = .{ .id = quest_id };
+    }
+
     return session.respond(.{
         .quest_type = request.quest_type,
-        .quest_data = .{},
+        .quest_data = .{ .quest_collection_list = &.{
+            .{
+                .quest_type = 15,
+                .quest_list = &double_elite_quests,
+            },
+            .{
+                .quest_type = 16,
+                .quest_list = &boss_battle_quests,
+            },
+        } },
     });
 }
 
@@ -23,6 +52,48 @@ pub fn GetHollowDataCsReq(session: Session(.GetHollowDataCsReq)) !void {
 
 pub fn GetArchiveDataCsReq(session: Session(.GetArchiveDataCsReq)) !void {
     return session.respond(.{ .archive_data = .{} });
+}
+
+pub fn GetBattleInfoCsReq(session: Session(.GetBattleInfoScRsp)) !void {
+    var double_elite_progress: [templates.DoubleEliteQuest.table.count]protobuf.gen.DoubleEliteProgress =
+        undefined;
+    var double_elite_difficulties_buffer: [templates.BossBattleDifficulty.table.count]u32 = undefined;
+    var double_elite_difficulties: ArrayList(u32) = .initBuffer(&double_elite_difficulties_buffer);
+
+    var boss_difficulties_buffer: [templates.BossBattleDifficulty.table.count]u32 = undefined;
+    var boss_difficulties: ArrayList(u32) = .initBuffer(&boss_difficulties_buffer);
+
+    for (
+        &double_elite_progress,
+        templates.DoubleEliteQuest.table.items(.id),
+    ) |*progress, quest_id| {
+        progress.* = .{ .quest_id = quest_id, .is_init = true };
+    }
+
+    for (
+        templates.BossBattleDifficulty.table.items(.id),
+        templates.BossBattleDifficulty.table.items(.battle_type),
+    ) |difficulty_id, battle_type| {
+        switch (battle_type) {
+            .boss => boss_difficulties.appendAssumeCapacity(difficulty_id),
+            .double_elite => double_elite_difficulties.appendAssumeCapacity(difficulty_id),
+            _ => {},
+        }
+    }
+
+    return session.respond(.{
+        .battle_info = .{ .battle_info = .{
+            .double_elite = .{
+                .progress_list = &double_elite_progress,
+                .selected_difficulty = double_elite_difficulties.last().?,
+                .unlocked_difficulty_list = double_elite_difficulties.items,
+            },
+            .boss = .{
+                .last_difficulty = boss_difficulties.last().?,
+                .unlocked_difficulty_list = boss_difficulties.items,
+            },
+        } },
+    });
 }
 
 pub fn StartTrainingQuestCsReq(session: Session(.StartTrainingQuestCsReq)) !void {
@@ -87,6 +158,71 @@ pub fn StartTrainingQuestCsReq(session: Session(.StartTrainingQuestCsReq)) !void
             .quest_type = quest_type,
             .dungeon_package_info = dungeon_package,
             .avatar_list = avatar_unit_list,
+        },
+    });
+
+    return session.success();
+}
+
+pub fn BeginBossBattleCsReq(session: Session(.BeginBossBattleCsReq)) !void {
+    var request = try session.decodeBody();
+
+    var avatar_id_list_buffer: [3]u32 = undefined;
+    const avatar_id_list =
+        try request.avatar_id_list.toSlice(&avatar_id_list_buffer) orelse
+        return session.fail(.RET_AVATAR_PARAM_ERROR);
+
+    var dungeon_package_buffer: protobuf.pack.DungeonPackageBuffer = .init;
+    var avatars = session.player.avatars();
+    var weapons = session.player.weapons();
+    var equipment = session.player.equipment();
+    const dungeon_package =
+        protobuf.pack.dungeonPackage(&dungeon_package_buffer, &avatars, &weapons, &equipment);
+
+    var avatar_unit_buffer: protobuf.pack.AvatarUnitInfoList = .empty;
+    const avatar_unit_list = buildAvatarUnitList(session.player, &avatar_unit_buffer, &.{
+        avatar_id_list,
+    }) orelse return session.fail(.RET_AVATAR_PARAM_ERROR);
+
+    var double_elite_dungeon: ?protobuf.gen.DoubleEliteDungeonInfo = null;
+    var boss_battle_dungeon: ?protobuf.gen.BossBattleDungeonInfo = null;
+    var quest_type: u32 = 0;
+
+    const scene_id: u32 = scene_id: {
+        if (templates.BossBattleQuest.table.getByKey(request.quest_id)) |template| {
+            boss_battle_dungeon = .{ .difficulty = request.level };
+            quest_type = 16;
+            break :scene_id template.battle_event_id;
+        } else if (templates.DoubleEliteQuest.table.getByKey(request.quest_id)) |template| {
+            double_elite_dungeon = .{ .difficulty = request.level };
+            quest_type = 15;
+            break :scene_id template.battle_event_id;
+        } else {
+            return session.fail(.RET_INVALID_REQUEST_DATA);
+        }
+    };
+
+    const battle_event = templates.BattleEventConfig.table.getByKey(scene_id).?;
+    const local_play_type = battle_event.local_play_type;
+
+    const play_type = templates.PlayTypeMapping.getByLocalPlayType(local_play_type) orelse
+        return session.fail(.RET_SCENE_NOT_RIGHT);
+
+    try session.notify(protobuf.gen.EnterSceneScNotify, .{
+        .scene = .{
+            .scene_type = 3,
+            .scene_id = scene_id,
+            .local_play_type = local_play_type,
+            .play_type_id = play_type.id,
+            .fight_scene_data = .{ .scene_reward = .{}, .scene_perform = .{} },
+        },
+        .dungeon = .{
+            .quest_id = request.quest_id,
+            .quest_type = quest_type,
+            .dungeon_package_info = dungeon_package,
+            .avatar_list = avatar_unit_list,
+            .double_elite_dungeon = double_elite_dungeon,
+            .boss_battle_dungeon = boss_battle_dungeon,
         },
     });
 

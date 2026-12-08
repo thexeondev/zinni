@@ -68,6 +68,9 @@ const template_tb_list: []const struct { []const u8, type } = &.{
     .{ "PhotoAvatarSpecialGestureTemplateTb", PhotoAvatarSpecialGestureTemplate },
     .{ "PhotoFiltersCfgTemplateTb", PhotoFiltersCfgTemplate },
     .{ "PhotoFrameTemplateTb", PhotoFrameTemplate },
+    .{ "DoubleEliteQuestTemplateTb", DoubleEliteQuestTemplate },
+    .{ "BossBattleDifficultyTemplateTb", BossBattleDifficultyTemplate },
+    .{ "BossBattleQuestTemplateTb", BossBattleQuestTemplate },
 };
 
 const AvatarBaseTemplate = struct {
@@ -753,6 +756,53 @@ const PhotoFrameTemplate = struct {
         inner_asset_path: fbs.Discard,
         outer_asset_path: fbs.Discard,
         id: fbs.Int(u32),
+    };
+};
+
+const DoubleEliteQuestTemplate = struct {
+    id: u32,
+    battle_event_id: u32,
+
+    const Fbs = struct {
+        id: fbs.Int(u32),
+        unk_1: fbs.Discard,
+        unk_2: fbs.Discard,
+        unk_3: fbs.Discard,
+        unk_4: fbs.Discard,
+        unk_5: fbs.Discard,
+        unk_6: fbs.Discard,
+        unk_7: fbs.Discard,
+        unk_8: fbs.Discard,
+        unk_9: fbs.Discard,
+        unk_10: fbs.Discard,
+        unk_11: fbs.Discard,
+        unk_12: fbs.Discard,
+        unk_13: fbs.Discard,
+        unk_14: fbs.Discard,
+        unk_15: fbs.Discard,
+        unk_16: fbs.Discard,
+        battle_event_id: fbs.Int(u32),
+    };
+};
+
+const BossBattleDifficultyTemplate = struct {
+    id: u32,
+    battle_type: u32,
+
+    const Fbs = struct {
+        id: fbs.Int(u32),
+        battle_type: fbs.Int(u32),
+    };
+};
+
+const BossBattleQuestTemplate = struct {
+    id: u32,
+    battle_event_id: u32,
+
+    const Fbs = struct {
+        id: fbs.Int(u32),
+        unk_1: fbs.Discard,
+        battle_event_id: fbs.Int(u32),
     };
 };
 

@@ -499,6 +499,36 @@ pub const PhotoFrame = struct {
     pub const table: Table = .init();
 };
 
+pub const DoubleEliteQuest = struct {
+    id: u32,
+    battle_event_id: u32,
+
+    pub const Table = TemplateTb(DoubleEliteQuest, "DoubleEliteQuestTemplateTb", .id);
+    pub const table: Table = .init();
+};
+
+pub const BossBattleQuest = struct {
+    id: u32,
+    battle_event_id: u32,
+
+    pub const Table = TemplateTb(BossBattleQuest, "BossBattleQuestTemplateTb", .id);
+    pub const table: Table = .init();
+};
+
+pub const BossBattleDifficulty = struct {
+    id: u32,
+    battle_type: BattleType,
+
+    pub const Table = TemplateTb(BossBattleDifficulty, "BossBattleDifficultyTemplateTb", .id);
+    pub const table: Table = .init();
+
+    pub const BattleType = enum(u32) {
+        boss = 1,
+        double_elite = 3,
+        _,
+    };
+};
+
 pub const Text = struct {
     pub const Table = TemplateTb(Text, "assets/textmap.bin", .key);
     pub const table: Table = .init();

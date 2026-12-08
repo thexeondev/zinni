@@ -37,8 +37,10 @@ pub fn GetEquipDataCsReq(session: Session(.GetEquipDataCsReq)) !void {
     });
 }
 
+const energy_item_id: u32 = 501;
+
 pub fn GetItemDataCsReq(session: Session(.GetItemDataCsReq)) !void {
-    const materials_count_max = templates.AvatarSkinBase.table.count;
+    const materials_count_max = templates.AvatarSkinBase.table.count + 1;
     var materials_buffer: [materials_count_max]protobuf.gen.MaterialInfo = undefined;
     var material_list: std.ArrayList(protobuf.gen.MaterialInfo) = .initBuffer(&materials_buffer);
 
@@ -48,6 +50,11 @@ pub fn GetItemDataCsReq(session: Session(.GetItemDataCsReq)) !void {
             .count = 1,
         });
     }
+
+    material_list.appendAssumeCapacity(.{
+        .id = energy_item_id,
+        .count = 1_000,
+    });
 
     return session.respond(.{
         .material_list = material_list.items,
