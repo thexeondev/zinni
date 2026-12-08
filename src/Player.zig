@@ -39,7 +39,7 @@ pub const Sync = struct {
         reload_big_scene_floor: bool,
         big_scene_logic_started: bool,
 
-        hall_buffer: pack.HallBuffer,
+        hall_buffer: pack.main_city_object.Buffer,
     };
 
     pub const Buffers = struct {
@@ -921,7 +921,8 @@ pub fn buildEnterSceneScNotify(player: *Player) ?gen.EnterSceneScNotify {
             .main_city = &player.storage.main_city,
             .role = &player.storage.role,
             .time = player.getMainCityTime(),
-        }, &player.sync.scene.hall_buffer),
+            .buffer = &player.sync.scene.hall_buffer,
+        }),
     };
 }
 
@@ -935,7 +936,8 @@ pub fn buildHallRefresh(player: *Player) ?gen.HallRefreshScNotify {
         .main_city = &player.storage.main_city,
         .role = &player.storage.role,
         .time = player.getMainCityTime(),
-    }, &player.sync.scene.hall_buffer);
+        .buffer = &player.sync.scene.hall_buffer,
+    });
     refresh_notify.force_refresh = true;
 
     return refresh_notify;
