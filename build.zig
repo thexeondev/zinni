@@ -66,6 +66,14 @@ pub fn build(b: *Build) !void {
         , .{default_remote_protobuf_url}),
     );
 
+    const custom_local_protobuf_gen_dir_maybe = b.option(
+        []const u8,
+        "proto-gen-dir",
+        \\Generated protobuf sources directory, relative to build root.
+        \\When specified, it's used instead of fetching from `proto-gen-url`.
+        ,
+    );
+
     const assets_base = if (custom_local_asset_dir_path_maybe) |local_dir_path|
         b.path(local_dir_path)
     else
@@ -81,12 +89,15 @@ pub fn build(b: *Build) !void {
     });
     importFile2(module, "default_version.zon", assets_base.path(b, "version.zon"));
 
-    const protobuf_generated = try maybeCompileProto(b) orelse fetch: {
+    const protobuf_generated = try maybeCompileProto(b) orelse precompiled: {
+        if (custom_local_protobuf_gen_dir_maybe) |local_dir_path|
+            break :precompiled b.path(local_dir_path).path(b, "generated.zig");
+
         const dir = fetcher.fetch(b, .{
             .url = custom_remote_protobuf_url_maybe orelse default_remote_protobuf_url,
             .output_dir_basename = "protobuf",
         });
-        break :fetch dir.path(b, "gen/generated.zig");
+        break :precompiled dir.path(b, "gen/generated.zig");
     };
     importFile2(module, "protobuf_generated", protobuf_generated);
 
