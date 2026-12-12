@@ -629,6 +629,16 @@ pub const GlobalFlags = packed struct(u8) {
     _: u7 = 0,
 };
 
+const default_control_guise_avatar = default_control_guise_avatar: {
+    if (templates.AvatarBase.table.getIndexByKey(1681) != null)
+        break :default_control_guise_avatar 1681; // jinni
+
+    if (templates.AvatarBase.table.getIndexByKey(1671) != null)
+        break :default_control_guise_avatar 1671; // cece
+
+    break :default_control_guise_avatar 2011; // wise
+};
+
 pub fn initDefaults(storage: *Storage) void {
     storage.* = .{
         .avatars = .empty,
@@ -642,7 +652,7 @@ pub fn initDefaults(storage: *Storage) void {
         .role = .{
             .avatar = .wise,
             .control_avatar = .wise,
-            .control_guise_avatar = Role.Guise.fromInt(1681).?,
+            .control_guise_avatar = Role.Guise.fromInt(default_control_guise_avatar).?,
         },
         .time = .{
             .day = @backingInt(Player.Time.Day.friday),
