@@ -36,9 +36,18 @@ pub fn build(b: *Build) !void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
 
+    const custom_remote_assets_url_maybe = b.option(
+        []const u8,
+        "assets-url",
+        b.fmt(
+            \\Assets tarball download url.
+            \\Default: {q}
+        , .{default_remote_assets_url}),
+    );
+
     const fetcher: TarFetcher = .init(b);
     const assets_base = fetcher.fetch(b, .{
-        .url = default_remote_assets_url,
+        .url = custom_remote_assets_url_maybe orelse default_remote_assets_url,
         .output_dir_basename = "assets",
     }).path(b, "dist");
 
