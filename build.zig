@@ -89,7 +89,12 @@ pub fn build(b: *Build) !void {
     });
     importFile2(module, "default_version.zon", assets_base.path(b, "version.zon"));
 
-    const protobuf_generated = try maybeCompileProto(b) orelse precompiled: {
+    const protobuf_generated = if (try maybeCompileProto(b)) |generated| compile: {
+        const install_file = b.addInstallFile(generated, "gen/generated.zig");
+        const step = b.step("proto", "Compile the *.proto sources");
+        step.dependOn(&install_file.step);
+        break :compile generated;
+    } else precompiled: {
         if (custom_local_protobuf_gen_dir_maybe) |local_dir_path|
             break :precompiled b.path(local_dir_path).path(b, "generated.zig");
 
