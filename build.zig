@@ -32,6 +32,9 @@ const build_version: std.SemanticVersion = .{
 const default_remote_assets_url =
     "https://git.xeondev.com/CovenantOfDayat/assets/releases/download/OSPRODWin3.4.0-r2/dist.tar.zst";
 
+const default_remote_protobuf_url =
+    "https://git.xeondev.com/CovenantOfDayat/generated/releases/download/OSPRODWin3.4.0-r1/gen.tar.zst";
+
 pub fn build(b: *Build) !void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
@@ -69,6 +72,15 @@ pub fn build(b: *Build) !void {
     });
     importFile2(module, "default_version.zon", assets_base.path(b, "version.zon"));
 
+    const protobuf_generated = try maybeCompileProto(b) orelse fetch: {
+        const dir = fetcher.fetch(b, .{
+            .url = default_remote_protobuf_url,
+            .output_dir_basename = "protobuf",
+        });
+        break :fetch dir.path(b, "gen/generated.zig");
+    };
+    importFile2(module, "protobuf_generated", protobuf_generated);
+
     const levelworld_bins = try convertLevelWorld(b, assets_base);
     importFile2(module, "ConfigFloor.bin", levelworld_bins.path(b, "/ConfigFloor.bin"));
     importFile2(module, "ConfigGroup.bin", levelworld_bins.path(b, "/ConfigGroup.bin"));
@@ -105,11 +117,6 @@ pub fn build(b: *Build) !void {
     const run_exe = b.addRunArtifact(exe);
     run_exe.addPassthruArgs();
     b.step("serve", "start the server").dependOn(&run_exe.step);
-
-    if (try maybeCompileProto(b)) |step| {
-        exe.step.dependOn(step);
-        module_tests.step.dependOn(step);
-    }
 }
 
 const TarFetcher = struct {
@@ -188,7 +195,9 @@ const template_tbs: []const []const u8 = &.{
     "ZoneInfoTemplateTb",
 };
 
-fn maybeCompileProto(b: *Build) !?*Build.Step {
+fn maybeCompileProto(b: *Build) !?Build.LazyPath {
+    b.dependOnDirectoryContents(b.path("."));
+
     b.root.access(b.graph.io, "proto", .{}) catch return null;
     b.dependOnDirectoryContents(b.path("proto"));
 
@@ -215,12 +224,7 @@ fn maybeCompileProto(b: *Build) !?*Build.Step {
         run.addFileArg2(b.path(path), .{});
     }
 
-    const update = b.addUpdateSourceFiles();
-    update.addCopyFileToSource(
-        run.captureStdOut(.{ .basename = "generated.zig" }),
-        "src/protobuf/generated.zig",
-    );
-    return &update.step;
+    return run.captureStdOut(.{ .basename = "generated.zig" });
 }
 
 fn convertTextMap(b: *Build, assets_base: Build.LazyPath) Build.LazyPath {

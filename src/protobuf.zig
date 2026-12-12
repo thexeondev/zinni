@@ -2,7 +2,7 @@ const std = @import("std");
 const Io = std.Io;
 const assert = std.debug.assert;
 
-const generated = @import("protobuf/generated.zig");
+const generated = @import("protobuf_generated");
 pub const gen = generated.makeNamespace(.{
     .Encoding = Encoding,
     .Iterator = Iterator,
