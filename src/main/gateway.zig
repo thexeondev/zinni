@@ -14,7 +14,7 @@ const PacketHead = protobuf.gen.PacketHead;
 const PlayerGetTokenCsReq = protobuf.gen.PlayerGetTokenCsReq;
 const PlayerGetTokenScRsp = protobuf.gen.PlayerGetTokenScRsp;
 
-const initial_decrypt_vector = @embedFile("assets/encryption/initial_vector.bin");
+const initial_decrypt_vector = @embedFile("initial_vector.bin");
 
 const log = std.log.scoped(.@"zinni::gateway");
 

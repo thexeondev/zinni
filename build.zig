@@ -87,7 +87,7 @@ pub fn build(b: *Build) !void {
         .target = target,
         .optimize = optimize,
     });
-    importFile2(module, "default_version.zon", assets_base.path(b, "version.zon"));
+    importFile(module, "default_version.zon", assets_base.path(b, "version.zon"));
 
     const protobuf_generated = if (try maybeCompileProto(b)) |generated| compile: {
         const install_file = b.addInstallFile(generated, "gen/generated.zig");
@@ -104,17 +104,17 @@ pub fn build(b: *Build) !void {
         });
         break :precompiled dir.path(b, "gen/generated.zig");
     };
-    importFile2(module, "protobuf_generated", protobuf_generated);
+    importFile(module, "protobuf_generated", protobuf_generated);
 
     const levelworld_bins = try convertLevelWorld(b, assets_base);
-    importFile2(module, "ConfigFloor.bin", levelworld_bins.path(b, "/ConfigFloor.bin"));
-    importFile2(module, "ConfigGroup.bin", levelworld_bins.path(b, "/ConfigGroup.bin"));
+    importFile(module, "ConfigFloor.bin", levelworld_bins.path(b, "/ConfigFloor.bin"));
+    importFile(module, "ConfigGroup.bin", levelworld_bins.path(b, "/ConfigGroup.bin"));
 
     const textmap_converted = convertTextMap(b, assets_base);
-    importFile2(module, "textmap.bin", textmap_converted);
+    importFile(module, "textmap.bin", textmap_converted);
 
     try convertTemplates(b, assets_base, module);
-    importFile(b, module, "defaults/zinni.zon");
+    importFile(module, "default_configuration", b.path("defaults/zinni.zon"));
 
     const module_tests = b.addTest(.{ .root_module = module });
     const test_step = b.step("test", "run the tests");
@@ -129,8 +129,12 @@ pub fn build(b: *Build) !void {
             .imports = &.{.{ .name = "zinni", .module = module }},
         }),
     });
-    importFile(b, exe.root_module, "assets/encryption/client_secret_key.txt");
-    importFile(b, exe.root_module, "assets/encryption/initial_vector.bin");
+    importFile(exe.root_module, "client_secret_key.txt", b.path(
+        "assets/encryption/client_secret_key.txt",
+    ));
+    importFile(exe.root_module, "initial_vector.bin", b.path(
+        "assets/encryption/initial_vector.bin",
+    ));
     b.installArtifact(exe);
 
     const exe_options = b.addOptions();
@@ -173,11 +177,7 @@ const TarFetcher = struct {
     }
 };
 
-fn importFile(b: *Build, module: *Build.Module, path: []const u8) void {
-    module.addAnonymousImport(path, .{ .root_source_file = b.path(path) });
-}
-
-fn importFile2(module: *Build.Module, import_name: []const u8, path: Build.LazyPath) void {
+fn importFile(module: *Build.Module, import_name: []const u8, path: Build.LazyPath) void {
     module.addAnonymousImport(import_name, .{ .root_source_file = path });
 }
 
@@ -303,7 +303,7 @@ fn convertTemplates(b: *Build, assets_base: Build.LazyPath, zinni_module: *Build
     const converted_dir = convert.addOutputDirectoryArg2("TemplateTb", .{});
 
     for (template_tbs) |name| {
-        importFile2(zinni_module, name, converted_dir.path(b, name));
+        importFile(zinni_module, name, converted_dir.path(b, name));
     }
 }
 

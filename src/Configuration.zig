@@ -10,7 +10,7 @@ const fatal = zinni.cli.fatal;
 const templates = zinni.templates;
 
 pub const defaults: Configuration = defaults: {
-    const version_excluded: VersionExcluded = @import("defaults/zinni.zon");
+    const version_excluded: VersionExcluded = @import("default_configuration");
     var conf: Configuration = undefined;
     for (@typeInfo(VersionExcluded).@"struct".field_names) |field_name|
         @field(conf, field_name) = @field(version_excluded, field_name);
