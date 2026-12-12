@@ -57,6 +57,15 @@ pub fn build(b: *Build) !void {
         ,
     );
 
+    const custom_remote_protobuf_url_maybe = b.option(
+        []const u8,
+        "proto-gen-url",
+        b.fmt(
+            \\Generated protobuf sources tarball download url.
+            \\Default: {q}
+        , .{default_remote_protobuf_url}),
+    );
+
     const assets_base = if (custom_local_asset_dir_path_maybe) |local_dir_path|
         b.path(local_dir_path)
     else
@@ -74,7 +83,7 @@ pub fn build(b: *Build) !void {
 
     const protobuf_generated = try maybeCompileProto(b) orelse fetch: {
         const dir = fetcher.fetch(b, .{
-            .url = default_remote_protobuf_url,
+            .url = custom_remote_protobuf_url_maybe orelse default_remote_protobuf_url,
             .output_dir_basename = "protobuf",
         });
         break :fetch dir.path(b, "gen/generated.zig");
