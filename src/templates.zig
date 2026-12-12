@@ -530,7 +530,7 @@ pub const BossBattleDifficulty = struct {
 };
 
 pub const Text = struct {
-    pub const Table = TemplateTb(Text, "assets/textmap.bin", .key);
+    pub const Table = TemplateTb(Text, "textmap.bin", .key);
     pub const table: Table = .init();
 
     key: String,

@@ -35,7 +35,7 @@ pub const Floor = struct {
     md5: []const u8,
 
     pub const table = struct {
-        const bytes align(@alignOf(u32)) = @embedFile("assets/LevelWorld/bin/ConfigFloor.bin");
+        const bytes align(@alignOf(u32)) = @embedFile("ConfigFloor.bin");
         const header: *const ConfigFloorHeader =
             @ptrCast(@alignCast(bytes[0..@sizeOf(ConfigFloorHeader)]));
 
@@ -139,7 +139,7 @@ pub const Group = struct {
     }
 
     pub const table = struct {
-        const bytes align(@alignOf(u32)) = @embedFile("assets/LevelWorld/bin/ConfigGroup.bin");
+        const bytes align(@alignOf(u32)) = @embedFile("ConfigGroup.bin");
         const header: *const ConfigGroupHeader =
             @ptrCast(@alignCast(bytes[0..@sizeOf(ConfigGroupHeader)]));
 

@@ -29,26 +29,34 @@ const build_version: std.SemanticVersion = .{
     .patch = 0,
 };
 
-const template_dir_path = "assets/TemplateTb"; // Required asset.
-const textmap_raw_path = "assets/TextMap_EnTemplateTb.bin"; // Optional asset.
-const textmap_converted_path = "assets/textmap.bin"; // Required if `textmap_raw_path` is missing.
-const levelworld_json_path = "assets/LevelWorld/json"; // Optional asset directory.
-const levelworld_bin_path = "assets/LevelWorld/bin"; // Required if `levelworld_json_path` is missing.
+const default_remote_assets_url =
+    "https://git.xeondev.com/CovenantOfDayat/assets/releases/download/OSPRODWin3.4.0-r1/dist.tar.zst";
 
 pub fn build(b: *Build) !void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
+
+    const fetcher: TarFetcher = .init(b);
+    const assets_base = fetcher.fetch(b, .{
+        .url = default_remote_assets_url,
+        .output_dir_basename = "assets",
+    }).path(b, "dist");
 
     const module = b.addModule("zinni", .{
         .root_source_file = b.path("src/zinni.zig"),
         .target = target,
         .optimize = optimize,
     });
-    try convertTemplates(b, module);
+
+    const levelworld_bins = try convertLevelWorld(b, assets_base);
+    importFile2(module, "ConfigFloor.bin", levelworld_bins.path(b, "/ConfigFloor.bin"));
+    importFile2(module, "ConfigGroup.bin", levelworld_bins.path(b, "/ConfigGroup.bin"));
+
+    const textmap_converted = convertTextMap(b, assets_base);
+    importFile2(module, "textmap.bin", textmap_converted);
+
+    try convertTemplates(b, assets_base, module);
     importFile(b, module, "defaults/zinni.zon");
-    importFile(b, module, textmap_converted_path);
-    importFile(b, module, levelworld_bin_path ++ "/ConfigFloor.bin");
-    importFile(b, module, levelworld_bin_path ++ "/ConfigGroup.bin");
 
     const module_tests = b.addTest(.{ .root_module = module });
     const test_step = b.step("test", "run the tests");
@@ -81,21 +89,83 @@ pub fn build(b: *Build) !void {
         exe.step.dependOn(step);
         module_tests.step.dependOn(step);
     }
-
-    if (maybeConvertTextMap(b)) |step| {
-        exe.step.dependOn(step);
-        module_tests.step.dependOn(step);
-    }
-
-    if (try maybeConvertLevelWorld(b)) |step| {
-        exe.step.dependOn(step);
-        module_tests.step.dependOn(step);
-    }
 }
+
+const TarFetcher = struct {
+    exe: *Build.Step.Compile,
+
+    fn init(b: *Build) TarFetcher {
+        return .{
+            .exe = b.addExecutable(.{
+                .name = "zinni-fetch-tarball",
+                .root_module = b.createModule(.{
+                    .root_source_file = b.path("build/fetch-tarball.zig"),
+                    .target = b.graph.host,
+                    .optimize = .safe,
+                }),
+            }),
+        };
+    }
+
+    const FetchOptions = struct {
+        url: []const u8,
+        output_dir_basename: []const u8,
+    };
+
+    fn fetch(tf: TarFetcher, b: *Build, options: FetchOptions) Build.LazyPath {
+        const run = b.addRunArtifact(tf.exe);
+        run.expectExitCode(0);
+        run.addArg(options.url);
+        return run.addOutputDirectoryArg2(options.output_dir_basename, .{});
+    }
+};
 
 fn importFile(b: *Build, module: *Build.Module, path: []const u8) void {
     module.addAnonymousImport(path, .{ .root_source_file = b.path(path) });
 }
+
+fn importFile2(module: *Build.Module, import_name: []const u8, path: Build.LazyPath) void {
+    module.addAnonymousImport(import_name, .{ .root_source_file = path });
+}
+
+const template_tbs: []const []const u8 = &.{
+    "ActivityBattleQuestTemplateTb",
+    "AvatarBaseTemplateTb",
+    "AvatarBattleTemplateTb",
+    "AvatarFormTemplateTb",
+    "AvatarLevelAdvanceTemplateTb",
+    "AvatarPassiveSkillTemplateTb",
+    "AvatarSkinBaseTemplateTb",
+    "AvatarSpecialAwakenTemplateTb",
+    "BattleEventConfigTemplateTb",
+    "BigScenePortalTemplateTb",
+    "BossBattleDifficultyTemplateTb",
+    "BossBattleQuestTemplateTb",
+    "BuddyBaseTemplateTb",
+    "CameraStickersTemplateTb",
+    "DoubleEliteQuestTemplateTb",
+    "EquipmentLevelTemplateTb",
+    "EquipmentSuitTemplateTb",
+    "EquipmentTemplateTb",
+    "HadalZoneQuestTemplateTb",
+    "LayerInfoTemplateTb",
+    "MainCityDefaultObjectTemplateTb",
+    "MainCityObjectTemplateTb",
+    "NPCTransformSplitTb",
+    "PhotoAvatarSpecialGestureTemplateTb",
+    "PhotoFiltersCfgTemplateTb",
+    "PhotoFrameTemplateTb",
+    "PlayTypeMappingTemplateTb",
+    "SectionConfigTemplateTb",
+    "TeleportConfigTemplateTb",
+    "UnlockConfigTemplateTb",
+    "UrbanAreaMapGroupTemplateTb",
+    "UrbanAreaMapTemplateTb",
+    "WeaponLevelTemplateTb",
+    "WeaponStarTemplateTb",
+    "WeaponTemplateTb",
+    "ZoneInfoTemplateTb",
+};
 
 fn maybeCompileProto(b: *Build) !?*Build.Step {
     b.root.access(b.graph.io, "proto", .{}) catch return null;
@@ -132,9 +202,7 @@ fn maybeCompileProto(b: *Build) !?*Build.Step {
     return &update.step;
 }
 
-fn maybeConvertTextMap(b: *Build) ?*Build.Step {
-    b.root.access(b.graph.io, textmap_raw_path, .{ .read = true }) catch return null;
-
+fn convertTextMap(b: *Build, assets_base: Build.LazyPath) Build.LazyPath {
     const converter = b.addExecutable(.{
         .name = "zinni-convert-textmap",
         .root_module = b.createModule(.{
@@ -145,20 +213,12 @@ fn maybeConvertTextMap(b: *Build) ?*Build.Step {
     });
     const convert = b.addRunArtifact(converter);
     convert.expectExitCode(0);
-    convert.addFileArg2(b.path(textmap_raw_path), .{});
+    convert.addFileArg2(assets_base.path(b, "TextMap/TextMap_EnTemplateTb.bin"), .{});
 
-    const update = b.addUpdateSourceFiles();
-    update.addCopyFileToSource(
-        convert.captureStdOut(.{ .basename = "textmap.bin" }),
-        textmap_converted_path,
-    );
-    return &update.step;
+    return convert.captureStdOut(.{ .basename = "textmap.bin" });
 }
 
-fn maybeConvertLevelWorld(b: *Build) !?*Build.Step {
-    b.root.access(b.graph.io, levelworld_json_path, .{}) catch return null;
-    try b.root.createDirPath(b.graph.io, levelworld_bin_path);
-
+fn convertLevelWorld(b: *Build, assets_base: Build.LazyPath) !Build.LazyPath {
     const converter = b.addExecutable(.{
         .name = "zinni-convert-levelworld",
         .root_module = b.createModule(.{
@@ -172,14 +232,12 @@ fn maybeConvertLevelWorld(b: *Build) !?*Build.Step {
     });
     const convert = b.addRunArtifact(converter);
     convert.expectExitCode(0);
-    convert.addDirectoryArg2(b.path(levelworld_json_path), .{});
-    convert.addDirectoryArg2(b.path(levelworld_bin_path), .{});
-
-    return &convert.step;
+    convert.addDirectoryArg2(assets_base.path(b, "LevelWorld"), .{});
+    return convert.addOutputDirectoryArg2("LevelWorld", .{});
 }
 
-fn convertTemplates(b: *Build, zinni_module: *Build.Module) !void {
-    b.dependOnDirectoryContents(b.path(template_dir_path));
+fn convertTemplates(b: *Build, assets_base: Build.LazyPath, zinni_module: *Build.Module) !void {
+    const template_tb_dir = assets_base.path(b, "TemplateTb");
 
     const converter = b.addExecutable(.{
         .name = "zinni-convert-templatetb",
@@ -191,23 +249,11 @@ fn convertTemplates(b: *Build, zinni_module: *Build.Module) !void {
     });
     const convert = b.addRunArtifact(converter);
     convert.expectExitCode(0);
-    convert.addDirectoryArg2(b.path(template_dir_path), .{});
-    const converted_dir_path = convert.addOutputDirectoryArg2("TemplateTb", .{});
+    convert.addDirectoryArg2(template_tb_dir, .{});
+    const converted_dir = convert.addOutputDirectoryArg2("TemplateTb", .{});
 
-    var template_dir = try b.root.openDir(b.graph.io, template_dir_path, .{ .iterate = true });
-    defer template_dir.close(b.graph.io);
-
-    var template_dir_entries = template_dir.iterateAssumeFirstIteration();
-    while (try template_dir_entries.next(b.graph.io)) |entry| {
-        if (entry.kind != .file) continue;
-
-        const converted_file_name = Io.Dir.path.stem(entry.name);
-        const converted_file_path = converted_dir_path.path(b, converted_file_name);
-        zinni_module.addAnonymousImport(converted_file_name, .{
-            .root_source_file = converted_file_path,
-        });
-
-        convert.addFileInput(b.path(b.fmt("{s}/{s}", .{ template_dir_path, entry.name })));
+    for (template_tbs) |name| {
+        importFile2(zinni_module, name, converted_dir.path(b, name));
     }
 }
 
