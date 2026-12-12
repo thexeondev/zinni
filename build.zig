@@ -35,6 +35,7 @@ const default_remote_assets_url =
 pub fn build(b: *Build) !void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
+    const fetcher: TarFetcher = .init(b);
 
     const custom_remote_assets_url_maybe = b.option(
         []const u8,
@@ -45,11 +46,21 @@ pub fn build(b: *Build) !void {
         , .{default_remote_assets_url}),
     );
 
-    const fetcher: TarFetcher = .init(b);
-    const assets_base = fetcher.fetch(b, .{
-        .url = custom_remote_assets_url_maybe orelse default_remote_assets_url,
-        .output_dir_basename = "assets",
-    }).path(b, "dist");
+    const custom_local_asset_dir_path_maybe = b.option(
+        []const u8,
+        "assets-dir",
+        \\Local assets directory, relative to build root.
+        \\When specified, it's used instead of fetching from `assets-url`.
+        ,
+    );
+
+    const assets_base = if (custom_local_asset_dir_path_maybe) |local_dir_path|
+        b.path(local_dir_path)
+    else
+        fetcher.fetch(b, .{
+            .url = custom_remote_assets_url_maybe orelse default_remote_assets_url,
+            .output_dir_basename = "assets",
+        }).path(b, "dist");
 
     const module = b.addModule("zinni", .{
         .root_source_file = b.path("src/zinni.zig"),
