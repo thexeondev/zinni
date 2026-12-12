@@ -610,8 +610,6 @@ fn TemplateTb(
         count: u32,
         arrays: Arrays,
         string_table: []const u8,
-        /// Biased towards cheap linear search.
-        index_by_key: std.array_hash_map.Custom(void, void, void, false),
 
         pub const Field = std.meta.FieldEnum(Template);
 
@@ -637,33 +635,13 @@ fn TemplateTb(
                 .count = item_count,
                 .arrays = arrays,
                 .string_table = data[string_table_offset..],
-                .index_by_key = .{ .entries = .{
-                    .bytes = undefined,
-                    .len = item_count,
-                    .capacity = item_count,
-                } },
             };
         }
 
         const Key = @FieldType(Template, @tagName(key_field));
 
         pub fn getIndexByKey(tb: *const Tb, key: Key) ?u32 {
-            const Adapter = struct {
-                keys: []const Key,
-
-                pub fn eql(context: @This(), a: Key, b_void: void, b_map_index: usize) bool {
-                    _ = b_void;
-                    return a == context.keys[b_map_index];
-                }
-
-                pub fn hash(context: @This(), a: Key) u32 {
-                    _ = context;
-                    return @truncate(a);
-                }
-            };
-
-            const adapter: Adapter = .{ .keys = tb.items(key_field) };
-            if (tb.index_by_key.getIndexAdapted(key, adapter)) |index_usize|
+            if (mem.findScalar(Key, tb.items(key_field), key)) |index_usize|
                 return @intCast(index_usize);
 
             return null;
