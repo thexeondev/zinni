@@ -30,7 +30,7 @@ const build_version: std.SemanticVersion = .{
 };
 
 const default_remote_assets_url =
-    "https://git.xeondev.com/CovenantOfDayat/assets/releases/download/OSPRODWin3.4.0-r1/dist.tar.zst";
+    "https://git.xeondev.com/CovenantOfDayat/assets/releases/download/OSPRODWin3.4.0-r2/dist.tar.zst";
 
 pub fn build(b: *Build) !void {
     const target = b.standardTargetOptions(.{});
@@ -47,6 +47,7 @@ pub fn build(b: *Build) !void {
         .target = target,
         .optimize = optimize,
     });
+    importFile2(module, "default_version.zon", assets_base.path(b, "version.zon"));
 
     const levelworld_bins = try convertLevelWorld(b, assets_base);
     importFile2(module, "ConfigFloor.bin", levelworld_bins.path(b, "/ConfigFloor.bin"));

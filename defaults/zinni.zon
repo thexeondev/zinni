@@ -1,28 +1,4 @@
 .{
-    .version = .{
-        .tag = "OSPRODWin3.4.0",
-        .hotfix = .{
-            .design_data = .{
-                .base_url = "https://autopatchos.zenlesszonezero.com/design_data/3.4_live/output_20992092_76e95c241c/client/",
-                .data_revision = "20992092",
-                .md5_files = "[{\"fileName\":\"data_version\",\"fileSize\":7395,\"fileMD5\":\"15480917389143298869\"}]",
-            },
-            .game_res = .{
-                .audio_revision = "20992092",
-                .base_url = "https://autopatchos.zenlesszonezero.com/game_res/3.4_live/output_20992092_76e95c241c/client/",
-                .branch = "3.4_live",
-                .md5_files = "[{\"fileName\":\"res_version\",\"fileSize\":3482570,\"fileMD5\":\"2465090485048463918\"},{\"fileName\":\"audio_version\",\"fileSize\":110279,\"fileMD5\":\"6833618617740022306\"},{\"fileName\":\"base_revision\",\"fileSize\":19,\"fileMD5\":\"7221155523557638030\"},{\"fileName\":\"audio_diff_18404427-20542020_version\",\"fileSize\":26544,\"fileMD5\":\"14193963093226826527\"},{\"fileName\":\"audio_diff_19316624-20542020_version\",\"fileSize\":26260,\"fileMD5\":\"1970133321466335130\"}]",
-                .res_revision = "20992092",
-            },
-            .silence_data = .{
-                .base_url = "https://autopatchos.zenlesszonezero.com/design_data/3.4_live/output_20992092_76e95c241c/client_silence/",
-                .md5_files = "[{\"fileName\":\"silence_version\",\"fileSize\":634,\"fileMD5\":\"16114709069976630453\"}]",
-                .silence_revision = "20992092",
-            },
-        },
-        .audio_overlay = null,
-    },
-
     // Overrides the battle stage accessible through "VR Training".
     //
     // Available options:

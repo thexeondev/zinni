@@ -2,17 +2,36 @@ const Configuration = @This();
 
 const std = @import("std");
 const Io = std.Io;
+const assert = std.debug.assert;
 const Allocator = std.mem.Allocator;
 
 const zinni = @import("zinni.zig");
 const fatal = zinni.cli.fatal;
 const templates = zinni.templates;
 
-pub const defaults: Configuration = @import("defaults/zinni.zon");
+pub const defaults: Configuration = defaults: {
+    const version_excluded: VersionExcluded = @import("defaults/zinni.zon");
+    var conf: Configuration = undefined;
+    for (@typeInfo(VersionExcluded).@"struct".field_names) |field_name|
+        @field(conf, field_name) = @field(version_excluded, field_name);
+
+    conf.version = @import("default_version.zon");
+    break :defaults conf;
+};
 
 version: Version,
 training_override: TrainingOverride,
 hadal: Hadal,
+
+const VersionExcluded = VersionExcluded: {
+    const struct_info = @typeInfo(Configuration).@"struct";
+    assert(struct_info.field_types[0] == Version);
+
+    const field_names = struct_info.field_names[1..];
+    const field_types = struct_info.field_types[1..];
+
+    break :VersionExcluded @Struct(.auto, null, field_names, field_types, &@splat(.{}));
+};
 
 pub const Version = struct {
     tag: []const u8,
