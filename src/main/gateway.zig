@@ -91,6 +91,12 @@ const Connection = struct {
     address: IpAddress,
     reader: *Io.Reader,
     writer_unbuffered: *Io.Writer,
+
+    const Scope = struct {
+        send_buffer: [1024 * 1024]u8,
+        player_storage: Player.Storage,
+        player_temp: Player.Temporaries,
+    };
 };
 
 fn serveConnection(
@@ -99,7 +105,9 @@ fn serveConnection(
     server: *Server,
     connection: Connection,
 ) !void {
-    _ = gpa;
+    const scope = try gpa.create(Connection.Scope);
+    defer gpa.destroy(scope);
+    scope.player_temp = .init;
 
     const token = try handleFirstCommand(io, server, &connection);
     var client: Client = undefined;
@@ -112,28 +120,31 @@ fn serveConnection(
                 error.NoSpaceLeft => unreachable,
             };
 
-    var player_storage: Player.Storage = undefined;
     var player_storage_load_diagnostics: Player.Storage.LoadDiagnostics = undefined;
-    player_storage.loadFromFile(io, .{
+    scope.player_storage.loadFromFile(io, .{
         .dir = server.storage.player_dir,
         .sub_path = player_storage_file_path,
         .diagnostics = &player_storage_load_diagnostics,
     }) catch |err| switch (err) {
         error.Canceled => |e| return e,
         error.FileNotFound => {
-            player_storage.initDefaults();
+            scope.player_storage.initDefaults();
 
             { // TODO: move this into a separate utility
                 var rng: std.Random.DefaultPrng = .init(
                     @bitCast(Io.Clock.now(.real, io).toMilliseconds()),
                 );
 
-                player_storage.addRandomEquipment(rng.random(), 500) catch |e| switch (e) {
+                scope.player_storage.addRandomEquipment(rng.random(), 500) catch |e| switch (e) {
                     error.NoSpaceLeft => unreachable,
                 };
             }
 
-            try player_storage.saveToFile(io, server.storage.player_dir, player_storage_file_path);
+            try scope.player_storage.saveToFile(
+                io,
+                server.storage.player_dir,
+                player_storage_file_path,
+            );
         },
         error.CheckDiagnostics => return log.err(
             "failed to load storage file for player with uid {d}:\n{f}",
@@ -141,17 +152,14 @@ fn serveConnection(
         ),
     };
 
-    var send_buffer: [256 * 1024]u8 = undefined;
-    var player_temporaries: Player.Temporaries = .init;
-
     while (true) {
         const command: Command = try .receive(connection.reader);
         const head = try protobuf.decode(PacketHead.Decoded, command.head);
         Command.xor(command.body, &client.decrypt_vector);
 
         var player: Player = .{
-            .storage = &player_storage,
-            .temp = &player_temporaries,
+            .storage = &scope.player_storage,
+            .temp = &scope.player_temp,
             .sync = .init,
             .needs_save = false,
         };
@@ -163,7 +171,7 @@ fn serveConnection(
                 .stamp = .now(io, .real),
             },
             .sink = .init(
-                &send_buffer,
+                &scope.send_buffer,
                 &client.decrypt_vector,
                 &client.packet_id_counter,
                 head.packet_id,
@@ -174,7 +182,11 @@ fn serveConnection(
         try zinni.commands.execute(&session);
 
         if (session.player.needs_save) {
-            try player_storage.saveToFile(io, server.storage.player_dir, player_storage_file_path);
+            try scope.player_storage.saveToFile(
+                io,
+                server.storage.player_dir,
+                player_storage_file_path,
+            );
         }
 
         try connection.writer_unbuffered.writeAll(session.sink.written());
