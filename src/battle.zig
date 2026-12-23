@@ -71,6 +71,8 @@ const core_skill_specials: []const struct { u32, Property.Index, Property.Index,
     .{ 1601, .Crit, .CritDmg, &@splat(35) },
     // Claret - 35% CritDMG -> CritRate
     .{ 1611, .Crit, .CritDmg, &@splat(35) },
+    // Hugie - 10% HP -> SheerForce
+    .{ 1691, .SkipDefAtk, .HpMax, &@splat(10) },
 };
 
 fn applyCoreSkillSpecial(map: *Property.Map, avatar_id: u32, skill_level: u32) void {
