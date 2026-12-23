@@ -11,11 +11,21 @@
     } },
 
     .hadal = .{ .zones = .{
+        .{ .entrance = .hadal_zone_scheduled_1, .id = 620661 },
         .{ .entrance = .hadal_zone_scheduled_1, .id = 62063 },
+        .{ .entrance = .hadal_zone_scheduled_2, .id = 620671 },
+        .{ .entrance = .hadal_zone_scheduled_3, .id = 620681 },
         .{ .entrance = .hadal_zone_stable, .id = 61001 },
         .{ .entrance = .hadal_zone_defensive, .id = 61002 },
         .{ .entrance = .hadal_zone_ambush, .id = 61003 },
+        .{ .entrance = .boss_challenge_trial_1, .id = 6905411 },
         .{ .entrance = .boss_challenge_trial_1, .id = 690511 },
+        .{ .entrance = .boss_challenge_trial_2, .id = 6905511 },
+        .{ .entrance = .boss_challenge_trial_3, .id = 6905611 },
         .{ .entrance = .boss_challenge_adversity_1, .id = 690512 },
+        .{ .entrance = .boss_challenge_adversity_2, .id = 6905421 },
+        .{ .entrance = .boss_challenge_adversity_3, .id = 6905521 },
+        .{ .entrance = .boss_challenge_adversity_4, .id = 6905621 },
+        .{ .entrance = .free_training, .id = 890011 },
     } },
 }
